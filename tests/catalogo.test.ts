@@ -1,3 +1,5 @@
+import { clips } from "../src/k1/audio-data";
+import { existsSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -20,7 +22,7 @@ import {
 } from "../src/lib/validacao";
 import type { Projeto } from "../src/content/tipos";
 import { validateEnglish } from "../src/k1/content";
-import { schedule } from "../src/k1/simulation-data";
+import { schedule, specialty, transcript } from "../src/k1/simulation-data";
 
 test("R2 tradução cobre os projetos publicados e os campos existentes", () => {
   assert.deepEqual(validateEnglish(), []);
@@ -39,12 +41,12 @@ test("R4 cronograma usa a prioridade e a capacidade selecionadas", () => {
   ]);
 });
 
-test("catálogo aprovado tem 39 publicações, oito demos e contagens derivadas", () => {
+test("catálogo aprovado tem 47 publicações, oito demos e contagens derivadas", () => {
   assert.deepEqual(metricasCatalogo(), {
-    projetos: 39,
+    projetos: 47,
     dashboards: 8,
     automacoes: 13,
-    tecnologias: 65,
+    tecnologias: 73,
   });
   assert.equal(validarProjetos(todosProjetos).erros.length, 0);
   assert.equal(
@@ -179,7 +181,7 @@ test("pendências têm IDs estáveis e documento determinístico sincronizável"
 test("destaques ordenados pelo conteúdo excluem rascunhos", () => {
   assert.deepEqual(
     getDestaques().map((p) => p.slug),
-    ["viagem-automatizada", "sonora-inteligencia-vocal", "gestao-projetos-ia"],
+    ["viagem-automatizada", "sonora-inteligencia-vocal", "gestao-projetos-ia", "central-emissao-documentos"],
   );
   assert.deepEqual(
     getDestaques([
@@ -219,10 +221,10 @@ test("automações dependem do sinalizador, não da categoria, e ignoram rascunh
 
 test("Python, contexto e tecnologia combinam; o portal não adiciona dashboards internos", () => {
   const filtro = { ...filtrosIniciais, categoria: "python" as const };
-  assert.equal(filtrarProjetos(todosProjetos, filtro).length, 11);
+  assert.equal(filtrarProjetos(todosProjetos, filtro).length, 13);
   assert.equal(
     filtrarProjetos(todosProjetos, { ...filtro, contexto: "pessoal" }).length,
-    3,
+    4,
   );
   assert.deepEqual(
     filtrarProjetos(todosProjetos, { ...filtro, tecnologia: "OpenCV" }).map(
@@ -266,8 +268,8 @@ test("slugs anteriores preservados, exclusões e conteúdo público sem caminhos
   ];
   const slugs = new Set(todosProjetos.map((p) => p.slug));
   for (const slug of antigos) assert.ok(slugs.has(slug), slug);
-  assert.equal(slugs.size, 39);
-  assert.equal(todosProjetos.filter((p) => !p.powerBiUrl).length, 31);
+  assert.equal(slugs.size, 47);
+  assert.equal(todosProjetos.filter((p) => !p.powerBiUrl).length, 39);
   const conteudo = JSON.stringify(todosProjetos);
   assert.doesNotMatch(conteudo, /openclaude|torre de controle|torre-controle/i);
   assert.doesNotMatch(
@@ -277,5 +279,53 @@ test("slugs anteriores preservados, exclusões e conteúdo público sem caminhos
   for (const p of todosProjetos) {
     assert.equal(p.ano, undefined);
     assert.equal(p.emProducao, undefined);
+  }
+});
+
+test("R2/AB-01 somente repositórios aprovados e quatro aplicativos", () => {
+  const allowed = {
+    "sonora-inteligencia-vocal": "sonora",
+    "plataforma-investimentos": "investk",
+    "treino-ia": "my-workout",
+    "bot-ofertas-telegram": "offer-scout",
+    "bolao-copa-2026": "world-cup-prediction-league",
+    "central-solicitacoes": "request-management-portal",
+    "consulta-fipe-caminhoes": "fipe-truck-explorer",
+    "coleta-pracas-pedagio": "brazil-toll-plaza-scraper",
+    "gestao-pizzaria": "pizzeria-order-manager",
+    "visao-computacional-motorista": "closed-eye-monitor",
+    "k1-cinema": "omdb-movie-list",
+    "gerador-rotas-mapas": "generator-route",
+    "portal-relatorios-gerenciais": "fpa-reports",
+    "danfe-form": "danfe-form-demo",
+    "portal-estudante": "student-portal-prototype",
+    "geolocalizacao-navegador": "backscan-test"
+  };
+  const linked = todosProjetos.filter(p => p.links?.github);
+  assert.deepEqual(Object.fromEntries(linked.map(p => [p.slug, p.links!.github!.replace("https://github.com/KauannOliver/", "")])), allowed);
+  assert.deepEqual(todosProjetos.flatMap(p => p.links?.demo ?? []).sort(), [
+    "https://invest-k.vercel.app/", "https://k1-my-workout.vercel.app/", "https://k1-omdb-movie.vercel.app/", "https://k1-sonora.vercel.app/",
+  ]);
+});
+
+test("R3/AB-04 especialidade acompanha o projeto mesmo em ordem inversa", () => {
+  assert.deepEqual(getDestaques().reverse().map(p => specialty(p.slug, "pt-BR")), [
+    "Logística e Documentação", "Planejamento e IA", "Áudio e IA", "Operações e logística",
+  ]);
+  assert.equal(specialty("sonora-inteligencia-vocal", "en"), "Audio and AI");
+  assert.equal(specialty("gestao-projetos-ia", "en"), "Planning and AI");
+  assert.equal(specialty("outro", "en"), undefined);
+});
+
+test("R4 seis falas com duração e picos de amplitude", () => {
+  assert.equal(Object.keys(clips).length, 6);
+  for (const [lang, lines] of Object.entries(transcript)) {
+    lines.forEach((_, i) => {
+      const key = lang.toLowerCase() + "-" + i;
+      assert.ok(existsSync("public/audio/" + key + ".mp3"));
+      assert.ok(clips[key].duration > 0);
+      assert.equal(clips[key].peaks.length, 64);
+      assert.equal(Math.max(...clips[key].peaks), 100);
+    });
   }
 });

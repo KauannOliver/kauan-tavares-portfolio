@@ -24,9 +24,9 @@ test("R1/R2 páginas localizadas, marca, tema persistente e navegação por coma
 
 test("R2/R3 catálogo preserva filtros, idioma e modo de visualização na URL", async ({ page }) => {
   await page.goto("/projetos");
-  await expect(page.locator(".project-tile")).toHaveCount(39);
+  await expect(page.locator(".project-tile")).toHaveCount(47);
   await page.getByRole("combobox", { name: "Tecnologia", exact: true }).selectOption("Python");
-  await expect(page.locator(".project-tile")).toHaveCount(11);
+  await expect(page.locator(".project-tile")).toHaveCount(13);
   await page.getByRole("combobox", { name: "Tecnologia", exact: true }).selectOption("Power Apps");
   await page.getByRole("combobox", { name: "Categoria", exact: true }).selectOption("power-apps");
   await expect(page.locator(".project-tile")).toHaveCount(5);
@@ -53,10 +53,10 @@ test("R2/R3 catálogo preserva filtros, idioma e modo de visualização na URL",
 
 test("R4/AB-03 simulações alteram o fluxo, cronograma e transcrição", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByText("Simulation · fictional data")).toHaveCount(3);
+  await expect(page.getByText("Simulation · fictional data")).toHaveCount(4);
   await page.getByRole("button", { name: "Next step", exact: true }).click();
   await expect(page.getByText("3 records checked", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: /Issue/ }).click();
+  await page.getByRole("button", { name: /Issue$/ }).click();
   await expect(page.getByText("Sample CT-e and MDF-e issued")).toBeVisible();
   await page.getByRole("button", { name: "Restart" }).click();
   await expect(page.getByText("3 sample records received")).toBeVisible();
@@ -64,6 +64,9 @@ test("R4/AB-03 simulações alteram o fluxo, cronograma e transcrição", async 
   await page.getByRole("combobox", { name: "Priority" }).selectOption("data");
   await expect(page.locator(".gantt > div").first()).toContainText("Data");
   await expect(page.locator(".gantt > div").last()).toContainText("11 wk");
+  await expect(page.locator(".gantt > div").first()).toContainText("4 → 4 wk");
+  await page.getByRole("button", { name: "Restore plan" }).click();
+  await expect(page.locator(".gantt > div").first()).toContainText("Portal");
   const line = page.getByRole("button", { name: /First, validate/ });
   await line.click();
   await expect(line).toHaveAttribute("aria-pressed", "true");
@@ -123,4 +126,62 @@ test("R2/R5 erro localizado, contato e metadados", async ({ page, context, reque
   const missing = await page.goto("/en/unknown-page");
   expect(missing?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+});
+
+test("R2/R5 retrato, filtros públicos e aplicação", async ({ page }) => {
+  await page.goto("/");
+  const portrait = page.getByRole("img", { name: "Retrato de Kauan Tavares" });
+  await portrait.scrollIntoViewIfNeeded();
+  await expect.poll(() => portrait.evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".feature").filter({ hasText: "Sonora" }).locator(".kicker")).toHaveText("Áudio e IA");
+  await expect(page.locator(".feature").filter({ hasText: "Plataforma de Gestão" }).locator(".kicker")).toHaveText("Planejamento e IA");
+  await page.goto("/projetos");
+  const filter = page.getByRole("combobox", { name: "Acesso", exact: true });
+  await filter.selectOption("github");
+  await expect(page.locator(".project-tile")).toHaveCount(16);
+  await filter.selectOption("demo");
+  await expect(page.locator(".project-tile")).toHaveCount(4);
+  await page.getByRole("link", { name: "K1 Cinema" }).click();
+  await expect(page.locator(".case-actions").getByText("Acessar aplicação")).toHaveAttribute("href", "https://k1-omdb-movie.vercel.app/");
+  await page.getByRole("link", { name: "Todos os projetos" }).click();
+  await expect(filter).toHaveValue("demo");
+});
+
+test("R3/AB-02 motorista e central respeitam a sequência de conferência", async ({ page }) => {
+  await page.goto("/en/project/central-emissao-documentos");
+  const click = (name: string) => page.getByRole("button", { name, exact: true }).click();
+  await expect(page.locator(".case-actions a")).toHaveCount(0);
+  await click("Document desk");
+  await expect(page.getByText("Queue empty")).toBeVisible();
+  await click("Driver");
+  await click("Submit request");
+  await click("Go to desk");
+  await expect(page.getByText("Confirm ERP issuance")).toHaveCount(0);
+  await click("Check invoices");
+  await click("Confirm ERP issuance");
+  await click("View as driver");
+  await expect(page.getByText("Documents available")).toBeVisible();
+  await click("New trip");
+  await expect(page.getByText("Draft")).toBeVisible();
+});
+
+test("R4/AB-03 sincronização e transcrição mesmo sem áudio", async ({ page }) => {
+  await page.goto("/projeto/sonora-inteligencia-vocal");
+  await page.getByRole("button", { name: "Reproduzir áudio" }).click();
+  await expect(page.locator("audio")).toHaveAttribute("src", "/audio/pt-br-1.mp3");
+  await expect(page.locator(".transcript button").nth(1)).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Pausar áudio" }).click();
+  await page.route("**/audio/pt-br-2.mp3", route => route.abort());
+  await page.locator(".transcript button").nth(2).click();
+  await page.getByRole("button", { name: "Reproduzir áudio" }).click();
+  await expect(page.getByText(/O áudio está indisponível/)).toBeVisible();
+  await expect(page.locator(".transcript button")).toHaveCount(3);
+});
+
+test("R5 larguras compactas sem rolagem horizontal", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 840 });
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
 });

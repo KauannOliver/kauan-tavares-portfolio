@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { specialty } from "./simulation-data";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesCombined, Code2, Mail, Workflow } from "lucide-react";
 import { getDestaques, metricasCatalogo, tecnologiaContagens } from "@/lib/catalogo";
@@ -28,7 +30,6 @@ export function Home({ locale }: { locale: Locale }) {
     { Icon: Code2, title: local("Desenvolvimento", "Development"), href: `${catalog}?category=web` },
     { Icon: ChartNoAxesCombined, title: local("Dados", "Data"), href: `${catalog}?category=power-bi` },
   ];
-  const specialties = [local("Operações e logística", "Logistics and operations"), local("Planejamento e IA", "Planning and AI"), local("Áudio e IA", "Audio and AI")];
   const person = { "@context": "https://schema.org", "@type": "Person", name: perfil.nome, jobTitle: copy.role, url: siteUrl, sameAs: [perfil.github, perfil.linkedin] };
   return <main id="main">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
@@ -64,10 +65,10 @@ export function Home({ locale }: { locale: Locale }) {
         <Link className="text-link" href={catalog}>{local("Ver todos os projetos", "See all projects")}<ArrowUpRight size={18} /></Link>
       </div>
       <div className="featured-list">
-        {featured.map((project, index) => <article className="feature" key={project.slug}>
+        {featured.map((project) => <article className="feature" key={project.slug}>
           <Demo slug={project.slug} locale={locale} />
           <div className="feature-copy">
-            <p className="kicker">{specialties[index]}</p>
+            <p className="kicker">{specialty(project.slug, locale)}</p>
             <h3>{project.nome}</h3>
             <p>{project.resumo}</p>
             <div className="tags">{project.tecnologias.slice(0, 4).map(technology => <span key={technology}>{technology}</span>)}</div>
@@ -90,7 +91,17 @@ export function Home({ locale }: { locale: Locale }) {
     <section className="section wrap about" id="sobre">
       <div>
         <p className="kicker">{local("Sobre mim", "About me")}</p>
-        <h2>{local("Kauan Tavares", "Kauan Tavares")}</h2>
+        <div className="profile">
+          <Image src="/kauan.webp" alt={local("Retrato de Kauan Tavares", "Portrait of Kauan Tavares")} width={750} height={1001} sizes="(max-width: 520px) 48vw, 190px" />
+          <div>
+            <h2>Kauan Tavares</h2>
+            <p>{copy.role}</p>
+            <div className="tile-links">
+              <a href={perfil.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={15} /></a>
+              <a href={perfil.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
+            </div>
+          </div>
+        </div>
         {copy.bio.map(text => <p key={text}>{text}</p>)}
       </div>
       <ol className="timeline">{copy.history.toReversed().map(item => <li key={item.year}><time>{item.year}</time><div><h3>{item.title}</h3><p>{item.detail}</p></div></li>)}</ol>

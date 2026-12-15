@@ -9,7 +9,7 @@ export function BackLink({ locale, restore = false }: { locale: Locale; restore?
   const params = useSearchParams();
   const query = new URLSearchParams(restore ? params.get("catalog") ?? "" : "");
   const allowed = new URLSearchParams();
-  for (const key of ["category", "context", "tech", "q", "view"]) {
+  for (const key of ["category", "context", "tech", "access", "q", "view"]) {
     const value = query.get(key);
     if (value) allowed.set(key, value.slice(0, 120));
   }

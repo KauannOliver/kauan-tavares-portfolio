@@ -22,8 +22,11 @@ export function Explorer({ projects, categories, tech, locale }: {
   const technology = tech.find(item => item.toLowerCase() === params.get("tech")?.toLowerCase()) ?? "";
   const query = (params.get("q") ?? "").slice(0, 120);
   const list = params.get("view") === "list";
-  const shown = filtrarProjetos(projects, { categoria: category, contexto: context, tecnologia: technology, busca: query });
-  const filtered = category !== "todos" || context !== "todos" || technology !== "" || query !== "";
+  const requestedAccess = params.get("access");
+  const access = requestedAccess === "github" || requestedAccess === "demo" ? requestedAccess : "";
+  const shown = filtrarProjetos(projects, { categoria: category, contexto: context, tecnologia: technology, busca: query })
+    .filter(project => !access || project.links?.[access]);
+  const filtered = access !== "" || category !== "todos" || context !== "todos" || technology !== "" || query !== "";
 
   function update(key: string, value: string, replace = false) {
     const next = new URL(window.location.href);
@@ -46,6 +49,11 @@ export function Explorer({ projects, categories, tech, locale }: {
         <label><span>{local("Categoria", "Category")}</span><select value={category === "todos" ? "" : category} onChange={event => update("category", event.target.value)}><option value="">{local("Todas", "All")}</option>{categories.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
         <label><span>{local("Contexto", "Context")}</span><select value={context === "todos" ? "" : context} onChange={event => update("context", event.target.value)}><option value="">{local("Todos", "All")}</option><option value="corporativo">{local("Corporativo", "Corporate")}</option><option value="pessoal">{local("Pessoal", "Personal")}</option></select></label>
         <label><span>{local("Tecnologia", "Technology")}</span><select value={technology} onChange={event => update("tech", event.target.value)}><option value="">{local("Todas", "All")}</option>{tech.map(value => <option key={value}>{value}</option>)}</select></label>
+        <label><span>{local("Acesso", "Access")}</span><select value={access} onChange={event => update("access", event.target.value)}>
+          <option value="">{local("Todos", "All")}</option>
+          <option value="github">{local("Código público", "Public code")}</option>
+          <option value="demo">{local("Aplicação online", "Live app")}</option>
+        </select></label>
       </div>
     </div>
     <div className="results-toolbar">
