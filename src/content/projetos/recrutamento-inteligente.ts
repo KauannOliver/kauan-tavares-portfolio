@@ -5,6 +5,8 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "recrutamento-inteligente",
   nome: "Recrutamento inteligente",
+  participacao: "Integrei a leitura dos currículos à etapa de agendamento. A análise apoia a triagem e prepara perguntas para a entrevista dos candidatos que avançam no processo.",
+  relacionados: ["app-integrado-teamculture", "controle-viagem-celulose"],
   status: "publicado",
   automacao: true,
   contexto: "corporativo",

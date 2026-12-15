@@ -1,10 +1,12 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [bot-ofertas-telegram.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
+// PENDENTE: [bot-ofertas-telegram.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [bot-ofertas-telegram.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "bot-ofertas-telegram",
   nome: "Offer Scout — Ofertas no Telegram",
+  participacao: "Criei uma fila entre a coleta de preços e a publicação. O histórico ajuda a avaliar o desconto, e a revisão editorial permite conferir o texto sugerido pela IA antes de enviá-lo ao Telegram.",
+  relacionados: ["gestao-projetos-ia", "bolao-copa-2026"],
   status: "publicado",
   contexto: "pessoal",
   categorias: ["bots-ia", "python", "web"],

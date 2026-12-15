@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "integracao-orcamento-protheus",
   nome: "Integração de orçamento com Protheus",
+  participacao: "Criei uma etapa de conferência da planilha antes do envio à API. O retorno do Protheus permite acompanhar quais registros precisam de atenção depois da importação.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["python"],

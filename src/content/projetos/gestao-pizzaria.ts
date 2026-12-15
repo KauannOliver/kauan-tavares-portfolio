@@ -1,10 +1,15 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [gestao-pizzaria.metadados] Confirmar ano, estado de produção, métricas reais e links públicos.
+// PENDENTE: [gestao-pizzaria.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [gestao-pizzaria.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "gestao-pizzaria",
   nome: "Gestão de pedidos para pizzaria",
+  participacao: "Liguei o cadastro de clientes ao pedido salvo em SQLite. A partir do pedido, o operador pode preparar documentos, exportar dados e abrir uma conversa no WhatsApp.",
+  relacionados: ["automacao-faturamento", "extracao-documentacao-operacional"],
+  links: {
+    github: "https://github.com/KauannOliver/pizzeria-order-manager",
+  },
   status: "publicado",
   contexto: "pessoal",
   categorias: ["python"],

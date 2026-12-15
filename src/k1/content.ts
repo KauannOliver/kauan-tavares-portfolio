@@ -20,8 +20,11 @@ export function localizeProject(project: Projeto, locale: Locale): Projeto {
 
 export function validateEnglish() {
   const errors: string[] = [];
-  const prose = ["problema", "solucao", "comoFoiFeito", "impacto", "aprendizado"] as const;
+  const prose = ["participacao", "problema", "solucao", "comoFoiFeito", "impacto", "aprendizado"] as const;
   for (const project of projetosPublicados) {
+    if (!project.participacao?.trim() || !project.pipeline?.length || project.pipeline.some(step => !step.label.trim())) {
+      errors.push(`Participação ou fluxo ausente: ${project.slug}`);
+    }
     const entry = english[project.slug];
     if (!entry?.name.trim() || !entry.summary.trim()) {
       errors.push(`Tradução incompleta: ${project.slug}`);

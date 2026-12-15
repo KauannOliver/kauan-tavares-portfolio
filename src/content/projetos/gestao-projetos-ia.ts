@@ -4,13 +4,14 @@ import type { Projeto } from "../tipos";
 // PENDENTE: [gestao-projetos-ia.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "gestao-projetos-ia",
-  nome: "Plataforma de gestão de projetos com IA",
+  nome: "Plataforma de Gestão de Projetos",
+  participacao: "Trabalhei no fluxo que liga a priorização das demandas à execução. Os apontamentos permitem comparar o planejado com o realizado. As integrações com BI e o conector MCP oferecem outras formas de consultar o portfólio.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["web", "bots-ia"],
   ordem: 10,
   resumo:
-    "Priorização, capacidade e simulação de cronogramas com análise narrativa dos impactos por IA.",
+    "Governança de demandas, planejamento por capacidade e comparação de cenários com análise de IA.",
   tecnologias: [
     "Next.js",
     "React",
@@ -43,7 +44,7 @@ const projeto: Projeto = {
     },
   ],
   solucao:
-    "Plataforma com cadastro de projetos e recursos, governança de prioridades, alocação de esforço e simulação de cronograma por capacidade. O motor calcula as previsões por regras; a IA produz uma análise narrativa dos resultados e das diferenças entre cenários.",
+    "Plataforma com cadastro de projetos e recursos, governança de prioridades, alocação de esforço e simulação de cronograma por capacidade. O motor calcula as previsões por regras. A IA produz uma análise narrativa dos resultados e das diferenças entre cenários.",
   problema:
     "Relacionar prioridades, esforço e disponibilidade das pessoas para acompanhar a previsão de entrega de projetos e do portfólio.",
   comoFoiFeito:

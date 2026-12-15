@@ -1,10 +1,15 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [visao-computacional-motorista.metadados] Confirmar ano, estado de produção, métricas reais e links públicos.
+// PENDENTE: [visao-computacional-motorista.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [visao-computacional-motorista.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "visao-computacional-motorista",
   nome: "Monitoramento visual de olhos fechados",
+  participacao: "Usei a duração da detecção para distinguir um quadro isolado de uma sequência de olhos fechados. O aviso sonoro demonstra essa regra em vídeo experimental.",
+  relacionados: ["integracao-orcamento-protheus", "extracao-documentacao-operacional"],
+  links: {
+    github: "https://github.com/KauannOliver/closed-eye-monitor",
+  },
   status: "publicado",
   contexto: "pessoal",
   categorias: ["python", "bots-ia"],

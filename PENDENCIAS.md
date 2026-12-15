@@ -5,7 +5,7 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 ## app-integrado-teamculture
 
 - [ ] **app-integrado-teamculture.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/app-integrado-teamculture.ts`)
-- [ ] **app-integrado-teamculture.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/app-integrado-teamculture.ts`)
+- [ ] **app-integrado-teamculture.narrativa** — Informar: solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/app-integrado-teamculture.ts`)
 
 ## assistente-estudos-ia
 
@@ -32,7 +32,7 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 
 ## bolao-copa-2026
 
-- [ ] **bolao-copa-2026.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/bolao-copa-2026.ts`)
+- [ ] **bolao-copa-2026.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/bolao-copa-2026.ts`)
 - [ ] **bolao-copa-2026.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/bolao-copa-2026.ts`)
 
 ## bot-alertas-manutencao
@@ -42,17 +42,17 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 
 ## bot-ofertas-telegram
 
-- [ ] **bot-ofertas-telegram.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/bot-ofertas-telegram.ts`)
+- [ ] **bot-ofertas-telegram.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/bot-ofertas-telegram.ts`)
 - [ ] **bot-ofertas-telegram.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/bot-ofertas-telegram.ts`)
 
 ## central-solicitacoes
 
-- [ ] **central-solicitacoes.metadados** — Confirmar ano, estado de produção, métricas reais e links públicos. (`src/content/projetos/central-solicitacoes.ts`)
+- [ ] **central-solicitacoes.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/central-solicitacoes.ts`)
 - [ ] **central-solicitacoes.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/central-solicitacoes.ts`)
 
 ## coleta-pracas-pedagio
 
-- [ ] **coleta-pracas-pedagio.metadados** — Confirmar ano, estado de produção, métricas reais e links públicos. (`src/content/projetos/coleta-pracas-pedagio.ts`)
+- [ ] **coleta-pracas-pedagio.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/coleta-pracas-pedagio.ts`)
 - [ ] **coleta-pracas-pedagio.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/coleta-pracas-pedagio.ts`)
 
 ## consolidacao-payroll-provisoes
@@ -67,71 +67,63 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 
 ## consulta-fipe-caminhoes
 
-- [ ] **consulta-fipe-caminhoes.metadados** — Confirmar ano, estado de produção, métricas reais e links públicos. (`src/content/projetos/consulta-fipe-caminhoes.ts`)
+- [ ] **consulta-fipe-caminhoes.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/consulta-fipe-caminhoes.ts`)
 - [ ] **consulta-fipe-caminhoes.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/consulta-fipe-caminhoes.ts`)
 
 ## controle-viagem-celulose
 
 - [ ] **controle-viagem-celulose.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/controle-viagem-celulose.ts`)
-- [ ] **controle-viagem-celulose.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/controle-viagem-celulose.ts`)
+- [ ] **controle-viagem-celulose.narrativa** — Informar: solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/controle-viagem-celulose.ts`)
 
 ## controle-viagem-mineracao
 
 - [ ] **controle-viagem-mineracao.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/controle-viagem-mineracao.ts`)
-- [ ] **controle-viagem-mineracao.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/controle-viagem-mineracao.ts`)
+- [ ] **controle-viagem-mineracao.narrativa** — Informar: solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/controle-viagem-mineracao.ts`)
 
 ## demo-aderencia-cargo
 
 - [ ] **demo-aderencia-cargo.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-aderencia-cargo.ts`)
 - [ ] **demo-aderencia-cargo.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-aderencia-cargo.ts`)
-- [ ] **demo-aderencia-cargo.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-aderencia-cargo.ts`)
 
 ## demo-banco-horas
 
 - [ ] **demo-banco-horas.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-banco-horas.ts`)
 - [ ] **demo-banco-horas.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-banco-horas.ts`)
-- [ ] **demo-banco-horas.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-banco-horas.ts`)
 
 ## demo-frota-terceiro-rodoviario
 
 - [ ] **demo-frota-terceiro-rodoviario.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-frota-terceiro-rodoviario.ts`)
 - [ ] **demo-frota-terceiro-rodoviario.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-frota-terceiro-rodoviario.ts`)
-- [ ] **demo-frota-terceiro-rodoviario.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-frota-terceiro-rodoviario.ts`)
 
 ## demo-gestao-nfe
 
 - [ ] **demo-gestao-nfe.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-gestao-nfe.ts`)
 - [ ] **demo-gestao-nfe.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-gestao-nfe.ts`)
-- [ ] **demo-gestao-nfe.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-gestao-nfe.ts`)
 
 ## demo-gestao-projetos
 
 - [ ] **demo-gestao-projetos.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-gestao-projetos.ts`)
 - [ ] **demo-gestao-projetos.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-gestao-projetos.ts`)
-- [ ] **demo-gestao-projetos.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-gestao-projetos.ts`)
 
 ## demo-headcount
 
 - [ ] **demo-headcount.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-headcount.ts`)
 - [ ] **demo-headcount.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-headcount.ts`)
-- [ ] **demo-headcount.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-headcount.ts`)
 
 ## demo-modelo-gestao
 
 - [ ] **demo-modelo-gestao.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-modelo-gestao.ts`)
 - [ ] **demo-modelo-gestao.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-modelo-gestao.ts`)
-- [ ] **demo-modelo-gestao.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-modelo-gestao.ts`)
 
 ## demo-turnover
 
 - [ ] **demo-turnover.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-turnover.ts`)
 - [ ] **demo-turnover.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-turnover.ts`)
-- [ ] **demo-turnover.resumo** — Confirmar o resumo neutro derivado apenas do título. (`src/content/projetos/demo-turnover.ts`)
 
 ## desvios-orcamento-relatorio-gestor
 
 - [ ] **desvios-orcamento-relatorio-gestor.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/desvios-orcamento-relatorio-gestor.ts`)
-- [ ] **desvios-orcamento-relatorio-gestor.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/desvios-orcamento-relatorio-gestor.ts`)
+- [ ] **desvios-orcamento-relatorio-gestor.narrativa** — Informar: solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/desvios-orcamento-relatorio-gestor.ts`)
 
 ## extracao-documentacao-operacional
 
@@ -141,11 +133,11 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 ## gestao-pessoal-projetos-tarefas
 
 - [ ] **gestao-pessoal-projetos-tarefas.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/gestao-pessoal-projetos-tarefas.ts`)
-- [ ] **gestao-pessoal-projetos-tarefas.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/gestao-pessoal-projetos-tarefas.ts`)
+- [ ] **gestao-pessoal-projetos-tarefas.narrativa** — Informar: solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/gestao-pessoal-projetos-tarefas.ts`)
 
 ## gestao-pizzaria
 
-- [ ] **gestao-pizzaria.metadados** — Confirmar ano, estado de produção, métricas reais e links públicos. (`src/content/projetos/gestao-pizzaria.ts`)
+- [ ] **gestao-pizzaria.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/gestao-pizzaria.ts`)
 - [ ] **gestao-pizzaria.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/gestao-pizzaria.ts`)
 
 ## gestao-projetos-ia
@@ -175,7 +167,7 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 
 ## plataforma-investimentos
 
-- [ ] **plataforma-investimentos.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/plataforma-investimentos.ts`)
+- [ ] **plataforma-investimentos.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/plataforma-investimentos.ts`)
 - [ ] **plataforma-investimentos.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/plataforma-investimentos.ts`)
 
 ## portal-indicadores
@@ -190,21 +182,20 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 
 ## sonora-inteligencia-vocal
 
-- [ ] **sonora-inteligencia-vocal.metadados** — Confirmar ano, estado de produção, métricas reais e links públicos. (`src/content/projetos/sonora-inteligencia-vocal.ts`)
+- [ ] **sonora-inteligencia-vocal.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/sonora-inteligencia-vocal.ts`)
 - [ ] **sonora-inteligencia-vocal.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/sonora-inteligencia-vocal.ts`)
 
 ## treino-ia
 
-- [ ] **treino-ia.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/treino-ia.ts`)
+- [ ] **treino-ia.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/treino-ia.ts`)
 - [ ] **treino-ia.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/treino-ia.ts`)
-- [ ] **treino-ia.integracao-ia** — Menção de IA e GPT-OSS mantida por confirmação do autor; localizar o código da integração na versão de origem. (`src/content/projetos/treino-ia.ts`)
 
 ## viagem-automatizada
 
 - [ ] **viagem-automatizada.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/viagem-automatizada.ts`)
-- [ ] **viagem-automatizada.narrativa** — Informar: problema, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/viagem-automatizada.ts`)
+- [ ] **viagem-automatizada.narrativa** — Informar: impacto, aprendizado. (`src/content/projetos/viagem-automatizada.ts`)
 
 ## visao-computacional-motorista
 
-- [ ] **visao-computacional-motorista.metadados** — Confirmar ano, estado de produção, métricas reais e links públicos. (`src/content/projetos/visao-computacional-motorista.ts`)
+- [ ] **visao-computacional-motorista.metadados** — Confirmar ano, estado de produção e métricas reais. (`src/content/projetos/visao-computacional-motorista.ts`)
 - [ ] **visao-computacional-motorista.aprendizado** — Informar o aprendizado pessoal do projeto. (`src/content/projetos/visao-computacional-motorista.ts`)

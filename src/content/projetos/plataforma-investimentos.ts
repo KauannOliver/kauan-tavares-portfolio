@@ -1,10 +1,16 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [plataforma-investimentos.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
+// PENDENTE: [plataforma-investimentos.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [plataforma-investimentos.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "plataforma-investimentos",
   nome: "InvestK — Gestão de investimentos",
+  participacao: "Separei os lançamentos da consulta de cotações. O investidor pode registrar compras e proventos, simular cenários e guardar uma cópia da carteira sem depender de uma conta no servidor.",
+  relacionados: ["portal-indicadores", "painel-manutencao-frota"],
+  links: {
+    github: "https://github.com/KauannOliver/investk",
+    demo: "https://invest-k.vercel.app/",
+  },
   status: "publicado",
   contexto: "pessoal",
   categorias: ["web"],

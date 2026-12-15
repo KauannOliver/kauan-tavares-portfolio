@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "bot-alertas-manutencao",
   nome: "Bot de alertas de manutenção no Telegram",
+  participacao: "Combinei consultas recorrentes com um histórico local de alertas. A verificação de duplicidade impede que a mesma ocorrência gere uma nova mensagem a cada ciclo.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["bots-ia", "python"],

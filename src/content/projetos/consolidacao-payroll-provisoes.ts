@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "consolidacao-payroll-provisoes",
   nome: "Consolidação de folha e provisões",
+  participacao: "Posicionei a cópia de segurança antes das transformações. A rotina padroniza as colunas de folha e provisões antes de combinar os arquivos em bases de saída.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["python"],

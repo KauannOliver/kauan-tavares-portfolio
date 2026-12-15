@@ -4,6 +4,8 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "automacao-emissoes-qrcode-veiculos",
   nome: "Automação de Emissões e QR Code de Veículos",
+  participacao: "Usei a placa como ponto de consulta antes de gerar o QR Code. A lista do SharePoint serve tanto ao fluxo de cadastro quanto à análise posterior no Power BI.",
+  relacionados: ["viagem-automatizada", "desvios-orcamento-relatorio-gestor"],
   status: "publicado",
   automacao: true,
   contexto: "corporativo",

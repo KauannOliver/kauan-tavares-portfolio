@@ -64,6 +64,8 @@ export function paraCard({
   resumo,
   tecnologias,
   powerBiUrl,
+  links,
+  automacao,
   ano,
   emProducao,
 }: Projeto): ProjetoCard {
@@ -75,6 +77,8 @@ export function paraCard({
     resumo,
     tecnologias,
     powerBiUrl,
+    links,
+    automacao,
     ano,
     emProducao,
   };

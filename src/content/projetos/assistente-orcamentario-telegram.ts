@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "assistente-orcamentario-telegram",
   nome: "Assistente orçamentário com IA no Telegram",
+  participacao: "Separei a interpretação da pergunta da consulta aos valores. O assistente escolhe uma ferramenta de orçamento e usa o contexto da conversa para interpretar a pergunta seguinte.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["bots-ia", "python"],

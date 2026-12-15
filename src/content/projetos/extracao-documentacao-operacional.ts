@@ -5,6 +5,8 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "extracao-documentacao-operacional",
   nome: "Extração de documentação operacional",
+  participacao: "Organizei a navegação automatizada por páginas selecionadas e a separação do texto em arquivos. Isso permite consultar a documentação por assunto após a coleta.",
+  relacionados: ["automacao-faturamento", "gestao-pizzaria"],
   status: "publicado",
   contexto: "corporativo",
   categorias: ["python"],

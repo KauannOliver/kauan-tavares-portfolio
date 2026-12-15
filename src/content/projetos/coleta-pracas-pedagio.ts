@@ -1,10 +1,14 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [coleta-pracas-pedagio.metadados] Confirmar ano, estado de produção, métricas reais e links públicos.
+// PENDENTE: [coleta-pracas-pedagio.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [coleta-pracas-pedagio.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "coleta-pracas-pedagio",
   nome: "Coleta de praças de pedágio",
+  participacao: "Modelei cada praça por rodovia, quilômetro e localidade e mantive a quantidade de eixos associada à tarifa. Assim a planilha preserva o contexto da cobrança.",
+  links: {
+    github: "https://github.com/KauannOliver/brazil-toll-plaza-scraper",
+  },
   status: "publicado",
   contexto: "corporativo",
   categorias: ["python"],
@@ -19,7 +23,7 @@ const projeto: Projeto = {
     "Requests obtém as páginas, BeautifulSoup interpreta as tabelas HTML e pandas organiza os registros antes de exportá-los para Excel. Os scripts mantêm o mesmo fluxo de coleta para diferentes estados.",
   impacto:
     "Converte o conteúdo das páginas selecionadas em bases tabulares reutilizáveis.",
-  tecnologias: ["Python", "Requests", "BeautifulSoup", "pandas"],
+  tecnologias: ["openpyxl", "Python", "Requests", "BeautifulSoup", "pandas"],
   pipeline: [
     {
       label: "Páginas por estado",

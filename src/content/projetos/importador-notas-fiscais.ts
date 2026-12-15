@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "importador-notas-fiscais",
   nome: "Importador de notas fiscais",
+  participacao: "Trouxe a validação das colunas para antes do preenchimento no navegador. A extensão trabalha na sessão aberta pelo usuário e acompanha erros durante a inclusão das notas.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["web"],

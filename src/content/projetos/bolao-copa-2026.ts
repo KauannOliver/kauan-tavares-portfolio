@@ -1,10 +1,15 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [bolao-copa-2026.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
+// PENDENTE: [bolao-copa-2026.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [bolao-copa-2026.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "bolao-copa-2026",
   nome: "Bolão da Copa do Mundo 2026",
+  participacao: "Separei o registro de palpites do cálculo da classificação. A API aplica as regras das fases de grupos e mata-mata para que o ranking reflita os resultados administrados pela organização.",
+  relacionados: ["gestao-projetos-ia", "painel-manutencao-frota"],
+  links: {
+    github: "https://github.com/KauannOliver/world-cup-prediction-league",
+  },
   status: "publicado",
   contexto: "pessoal",
   categorias: ["web"],

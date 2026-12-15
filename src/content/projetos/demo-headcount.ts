@@ -2,15 +2,21 @@ import type { Projeto } from "../tipos";
 
 // PENDENTE: [demo-headcount.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
 // PENDENTE: [demo-headcount.narrativa] Informar: problema, solucao, comoFoiFeito, impacto, aprendizado.
-// PENDENTE: [demo-headcount.resumo] Confirmar o resumo neutro derivado apenas do título.
 const projeto: Projeto = {
   slug: "demo-headcount",
-  nome: "DEMO - HeadCount",
+  nome: "Headcount",
+  participacao: "Montei uma visão de quadro de pessoal com dados simulados. O objetivo é interpretar o tamanho do quadro sem confundir quantidade de pessoas com movimentações de entrada e saída.",
+  pipeline: [
+    { label: "Abrir painel", icone: "circle" },
+    { label: "Explorar dados fictícios", icone: "circle" },
+    { label: "Interpretar indicadores", icone: "circle" },
+  ],
+  relacionados: ["demo-turnover", "demo-aderencia-cargo"],
   status: "publicado",
   contexto: "pessoal",
   categorias: ["power-bi"],
   ordem: 21,
-  resumo: "Visão demonstrativa do quadro de pessoas.",
+  resumo: "Analise o tamanho do quadro de pessoal em um cenário de gestão de pessoas.",
   tecnologias: ["Power BI"],
   powerBiUrl:
     "https://app.powerbi.com/view?r=eyJrIjoiYjc3ZjkwYzUtNzBkNi00ZTEzLWI1NzktNTM1YWE1MTA2NTRlIiwidCI6IjI0NTkxYjYxLWRlMmUtNDljNC04ZDRhLWNkYWQyODU3MTMzOCJ9",

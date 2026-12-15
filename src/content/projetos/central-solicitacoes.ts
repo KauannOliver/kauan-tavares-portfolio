@@ -1,10 +1,14 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [central-solicitacoes.metadados] Confirmar ano, estado de produção, métricas reais e links públicos.
+// PENDENTE: [central-solicitacoes.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [central-solicitacoes.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "central-solicitacoes",
   nome: "Central de solicitações",
+  participacao: "Conectei responsáveis, prioridades e prazos ao quadro Kanban. O histórico de auditoria complementa a situação atual quando é preciso reconstruir o caminho de uma solicitação.",
+  links: {
+    github: "https://github.com/KauannOliver/request-management-portal",
+  },
   status: "publicado",
   contexto: "corporativo",
   categorias: ["web"],

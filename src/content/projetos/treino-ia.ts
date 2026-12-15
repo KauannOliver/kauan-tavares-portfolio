@@ -1,11 +1,16 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [treino-ia.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
+// PENDENTE: [treino-ia.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [treino-ia.aprendizado] Informar o aprendizado pessoal do projeto.
-// PENDENTE: [treino-ia.integracao-ia] Menção de IA e GPT-OSS mantida por confirmação do autor; localizar o código da integração na versão de origem.
 const projeto: Projeto = {
   slug: "treino-ia",
   nome: "Meu Treino — Acompanhamento de treinos com IA",
+  participacao: "Implementei o programa de 12 semanas e a opção de treino rápido. O assistente combina meta, sessões e dias restantes para sugerir o foco da semana via Groq. Fotos e anotações ficam fora da consulta e há uma alternativa local.",
+  relacionados: ["gestao-projetos-ia", "sonora-inteligencia-vocal"],
+  links: {
+    github: "https://github.com/KauannOliver/my-workout",
+    demo: "https://k1-my-workout.vercel.app/",
+  },
   status: "publicado",
   contexto: "pessoal",
   categorias: ["web", "bots-ia"],

@@ -290,6 +290,14 @@ export const tecnologias: Tecnologia[] = [
     grupo: "Bots & IA",
   },
   { nome: "pygame", icone: "sparkles", cor: "#39FF88", grupo: "Bots & IA" },
+  { nome: "OCR", icone: "code", cor: "#00D4FF", grupo: "Integrações" },
+  { nome: "OMDb", icone: "code", cor: "#00D4FF", grupo: "Integrações" },
+  { nome: "Geopy", icone: "code", cor: "#00D4FF", grupo: "Automação & coleta" },
+  { nome: "OpenRouteService", icone: "code", cor: "#00D4FF", grupo: "Integrações" },
+  { nome: "Folium", icone: "code", cor: "#00D4FF", grupo: "Automação & coleta" },
+  { nome: "Supabase", icone: "code", cor: "#00D4FF", grupo: "Bancos de dados" },
+  { nome: "Bootstrap", icone: "code", cor: "#00D4FF", grupo: "Frontend" },
+  { nome: "Geolocation API", icone: "code", cor: "#00D4FF", grupo: "Integrações" },
 ];
 export function getTecnologia(nome: string) {
   return tecnologias.find(

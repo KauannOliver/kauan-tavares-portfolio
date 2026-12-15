@@ -1,10 +1,16 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [sonora-inteligencia-vocal.metadados] Confirmar ano, estado de produção, métricas reais e links públicos.
+// PENDENTE: [sonora-inteligencia-vocal.metadados] Confirmar ano, estado de produção e métricas reais.
 // PENDENTE: [sonora-inteligencia-vocal.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "sonora-inteligencia-vocal",
-  nome: "Sonora — Inteligência vocal",
+  nome: "Sonora — Inteligência Vocal",
+  participacao: "Criei controles de cota separados para caracteres de voz e arquivos de transcrição. Para lotes, tratei a validação dos arquivos e o armazenamento temporário de áudios maiores. O histórico de revisão fica no navegador.",
+  relacionados: ["treino-ia", "assistente-estudos-ia"],
+  links: {
+    github: "https://github.com/KauannOliver/sonora",
+    demo: "https://k1-sonora.vercel.app/",
+  },
   status: "publicado",
   contexto: "pessoal",
   categorias: ["web", "bots-ia"],
@@ -14,7 +20,7 @@ const projeto: Projeto = {
   problema:
     "Reunir a geração de voz a partir de texto e a transcrição de arquivos de áudio em uma interface com revisão e histórico.",
   solucao:
-    "Estúdio com dois fluxos complementares: Sonora Voice converte texto em áudio com seleção de voz e ajustes de síntese; Sonora Scribe transcreve arquivos, organiza os segmentos e processa lotes. O usuário pode revisar, reproduzir e exportar os resultados, com histórico mantido no navegador.",
+    "Estúdio com dois fluxos complementares: Sonora Voice converte texto em áudio com seleção de voz e ajustes de síntese. Sonora Scribe transcreve arquivos, organiza os segmentos e processa lotes. O usuário pode revisar, reproduzir e exportar os resultados, com histórico mantido no navegador.",
   comoFoiFeito:
     "Next.js, React, TypeScript e Tailwind CSS compõem a interface. As rotas de API validam as entradas e integram a síntese ElevenLabs e a transcrição Groq com Whisper Large V3. O navegador mantém os históricos e prepara exportações, incluindo texto consolidado das transcrições. O fluxo trata limites e indisponibilidade dos provedores.",
   impacto:

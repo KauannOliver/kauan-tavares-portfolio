@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "consulta-automatizada-faturas",
   nome: "Consulta automatizada de faturas",
+  participacao: "Fiz a automação devolver à planilha tanto a situação da fatura quanto o motivo encontrado no portal. A dupla de campos orienta a próxima ação de conferência.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["python"],

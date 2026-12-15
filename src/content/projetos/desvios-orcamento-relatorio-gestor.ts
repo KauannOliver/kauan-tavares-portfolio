@@ -1,10 +1,12 @@
 import type { Projeto } from "../tipos";
 
 // PENDENTE: [desvios-orcamento-relatorio-gestor.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
-// PENDENTE: [desvios-orcamento-relatorio-gestor.narrativa] Informar: problema, solucao, comoFoiFeito, impacto, aprendizado.
+// PENDENTE: [desvios-orcamento-relatorio-gestor.narrativa] Informar: solucao, comoFoiFeito, impacto, aprendizado.
 const projeto: Projeto = {
   slug: "desvios-orcamento-relatorio-gestor",
   nome: "Desvios de orçamento com relatório automático por gestor",
+  participacao: "Estruturei o fluxo para calcular a diferença entre orçamento e realizado antes de separar os registros por gestor. Cada envio reúne apenas o recorte que o destinatário precisa analisar.",
+  problema: "O gestor precisa encontrar os desvios da sua área dentro de um orçamento compartilhado por várias equipes.",
   status: "publicado",
   automacao: true,
   contexto: "corporativo",

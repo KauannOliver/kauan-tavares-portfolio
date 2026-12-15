@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "automacao-faturamento",
   nome: "Automação de faturamento",
+  participacao: "Separei as regras de preparação por fluxo de faturamento. A rotina consulta informações complementares quando necessário e organiza os documentos antes de gerar os arquivos finais.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["python"],

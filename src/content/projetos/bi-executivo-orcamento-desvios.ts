@@ -4,6 +4,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "bi-executivo-orcamento-desvios",
   nome: "BI Executivo de Orçamento e Desvios",
+  participacao: "Modelei a comparação entre orçamento e realizado por centro de custo. Com medidas DAX, o mesmo desvio pode ser lido no total executivo e investigado nos detalhes.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["power-bi"],

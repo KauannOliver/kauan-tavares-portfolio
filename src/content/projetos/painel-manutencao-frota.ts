@@ -4,7 +4,8 @@ import type { Projeto } from "../tipos";
 // PENDENTE: [painel-manutencao-frota.aprendizado] Informar o aprendizado pessoal do projeto.
 const projeto: Projeto = {
   slug: "painel-manutencao-frota",
-  nome: "OM Digital — Dashboard de indisponibilidade",
+  nome: "Painel de indisponibilidade da frota",
+  participacao: "Separei os veículos ainda em manutenção daqueles que aguardam liberação. Ajustei a leitura das datas das ordens ao horário da operação para preservar o recorte temporal do painel.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["web"],

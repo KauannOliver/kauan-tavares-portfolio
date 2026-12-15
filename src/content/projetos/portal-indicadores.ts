@@ -5,6 +5,7 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "portal-indicadores",
   nome: "Portal de indicadores corporativos",
+  participacao: "Organizei a seleção de relatórios disponíveis por usuário. A interface em React usa funções na Netlify para intermediar o acesso aos indicadores corporativos.",
   status: "publicado",
   contexto: "corporativo",
   categorias: ["web", "power-bi"],

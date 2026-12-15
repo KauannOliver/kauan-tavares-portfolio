@@ -16,6 +16,7 @@ export interface Projeto {
   ano?: number;
   emProducao?: boolean;
   resumo: string;
+  participacao?: string;
   problema?: string;
   solucao?: string;
   comoFoiFeito?: string;
@@ -40,6 +41,8 @@ export type ProjetoCard = Pick<
   | "resumo"
   | "tecnologias"
   | "powerBiUrl"
+  | "links"
+  | "automacao"
   | "ano"
   | "emProducao"
 >;

@@ -5,6 +5,8 @@ import type { Projeto } from "../tipos";
 const projeto: Projeto = {
   slug: "assistente-estudos-ia",
   nome: "Assistente de estudos com IA",
+  participacao: "Estruturei a extensão para preservar as alternativas da questão durante a consulta à IA. A validação confere se a sugestão corresponde a uma opção disponível para revisão.",
+  relacionados: ["importador-notas-fiscais", "plataforma-investimentos"],
   status: "publicado",
   contexto: "corporativo",
   categorias: ["web", "bots-ia"],
