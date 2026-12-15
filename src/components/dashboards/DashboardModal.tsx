@@ -2,18 +2,23 @@
 import { useEffect, useRef, useState, useId, type RefObject } from "react";
 import { ExternalLink, Maximize2, X } from "lucide-react";
 import { powerBiUrlValida } from "@/lib/validacao";
+import { choose, type Locale } from "@/k1/locale";
 export default function DashboardModal({
   nome,
   url,
+  locale,
   onClose,
   returnFocusRef,
 }: {
   nome: string;
   url: string;
+  locale: Locale;
   onClose: () => void;
   returnFocusRef: RefObject<HTMLButtonElement | null>;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const local = (pt: string, en: string) => choose(locale, pt, en);
   const [loading, setLoading] = useState(true);
   const [slow, setSlow] = useState(false);
   const [fullscreenError, setFullscreenError] = useState("");
@@ -22,9 +27,7 @@ export default function DashboardModal({
     const dialog = ref.current;
     const previous = returnFocusRef.current;
     dialog?.showModal();
-    dialog
-      ?.querySelector<HTMLButtonElement>('[aria-label="Fechar dashboard"]')
-      ?.focus();
+    closeRef.current?.focus();
     const original = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -42,9 +45,9 @@ export default function DashboardModal({
       if (document.fullscreenElement) await document.exitFullscreen();
       else if (ref.current?.requestFullscreen)
         await ref.current.requestFullscreen();
-      else setFullscreenError("Use a opção de tela cheia do seu navegador.");
+      else setFullscreenError(local("Use a opção de tela cheia do seu navegador.", "Use your browser’s fullscreen option."));
     } catch {
-      setFullscreenError("A tela cheia não está disponível neste navegador.");
+      setFullscreenError(local("A tela cheia não está disponível neste navegador.", "Fullscreen is unavailable in this browser."));
     }
   }
   return (
@@ -64,21 +67,22 @@ export default function DashboardModal({
       <div className="dashboard-dialog-content">
         <header>
           <div>
-            <span className="fiction-badge">Dados fictícios</span>
+            <span className="fiction-badge">{local("Dados fictícios", "Fictional data")}</span>
             <h2 id={id}>{nome}</h2>
           </div>
           <div className="dialog-actions">
             <button
-              className="icon-button"
+              className="tool"
               onClick={fullscreen}
-              aria-label="Alternar tela cheia"
+              aria-label={local("Alternar tela cheia", "Toggle fullscreen")}
             >
               <Maximize2 size={19} />
             </button>
             <button
-              className="icon-button"
+              className="tool"
+              ref={closeRef}
               onClick={onClose}
-              aria-label="Fechar dashboard"
+              aria-label={local("Fechar dashboard", "Close dashboard")}
             >
               <X size={21} />
             </button>
@@ -90,30 +94,30 @@ export default function DashboardModal({
               <span className="skeleton-icon" />
               <p>
                 {slow
-                  ? "O relatório está demorando para responder. Você pode abri-lo em outra aba."
-                  : "Carregando dashboard…"}
+                  ? local("O relatório está demorando para responder. Você pode abri-lo em outra aba.", "The report is taking a while. You can open it in another tab.")
+                  : local("Carregando dashboard…", "Loading dashboard…")}
               </p>
             </div>
           ) : null}
           {powerBiUrlValida(url) ? (
             <iframe
-              title={`${nome} — dados fictícios`}
+              title={`${nome} — ${local("dados fictícios", "fictional data")}`}
               src={url}
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
               onLoad={() => setLoading(false)}
             />
           ) : (
-            <p>Endereço do relatório indisponível.</p>
+            <p>{local("Endereço do relatório indisponível.", "Report address unavailable.")}</p>
           )}
         </div>
         <footer>
           <p role="status">
             {fullscreenError ||
-              "Demonstração com dados fictícios. Relatório hospedado no Power BI."}
+              local("Demonstração com dados fictícios. Relatório hospedado no Power BI.", "Fictional demonstration data. The report is hosted by Power BI.")}
           </p>
           <a href={url} target="_blank" rel="noopener noreferrer">
-            Abrir no Power BI <ExternalLink size={14} />
+            {local("Abrir no Power BI", "Open in Power BI")} <ExternalLink size={14} />
           </a>
         </footer>
       </div>

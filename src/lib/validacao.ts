@@ -8,6 +8,7 @@ export function powerBiUrlValida(valor: string) {
     return (
       url.protocol === "https:" &&
       url.hostname === "app.powerbi.com" &&
+      !url.port &&
       url.pathname === "/view" &&
       !!url.searchParams.get("r") &&
       !url.username &&

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 export default function robots(): MetadataRoute.Robots {
+  const published = siteUrl && process.env.VERCEL_ENV !== "preview";
   return {
     rules: {
       userAgent: "*",
-      ...(siteUrl ? { allow: "/" } : { disallow: "/" }),
+      ...(published ? { allow: "/" } : { disallow: "/" }),
     },
-    ...(siteUrl ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
+    ...(published ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
   };
 }

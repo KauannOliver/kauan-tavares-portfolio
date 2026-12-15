@@ -19,6 +19,25 @@ import {
   powerBiUrlValida,
 } from "../src/lib/validacao";
 import type { Projeto } from "../src/content/tipos";
+import { validateEnglish } from "../src/k1/content";
+import { schedule } from "../src/k1/simulation-data";
+
+test("R2 tradução cobre os projetos publicados e os campos existentes", () => {
+  assert.deepEqual(validateEnglish(), []);
+});
+
+test("R4 cronograma usa a prioridade e a capacidade selecionadas", () => {
+  assert.deepEqual(schedule(2, "data"), [
+    { id: "data", start: 0, duration: 4 },
+    { id: "portal", start: 4, duration: 4 },
+    { id: "audit", start: 8, duration: 3 },
+  ]);
+  assert.deepEqual(schedule(6, "portal"), [
+    { id: "portal", start: 0, duration: 2 },
+    { id: "data", start: 2, duration: 2 },
+    { id: "audit", start: 4, duration: 1 },
+  ]);
+});
 
 test("catálogo aprovado tem 39 publicações, oito demos e contagens derivadas", () => {
   assert.deepEqual(metricasCatalogo(), {

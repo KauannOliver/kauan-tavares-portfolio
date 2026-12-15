@@ -7,6 +7,7 @@ import {
   validarProjetos,
   type Pendencia,
 } from "../src/lib/validacao";
+import { validateEnglish } from "../src/k1/content";
 
 async function lerPendencias(diretorio: string): Promise<Pendencia[]> {
   const entradas = await readdir(diretorio, { withFileTypes: true });
@@ -26,6 +27,7 @@ async function lerPendencias(diretorio: string): Promise<Pendencia[]> {
   return listas.flat();
 }
 const { erros, avisos } = validarProjetos(todosProjetos);
+erros.push(...validateEnglish());
 const pendencias = await lerPendencias(join(process.cwd(), "src/content"));
 const ids = pendencias.map((p) => p.id);
 if (new Set(ids).size !== ids.length)

@@ -6,10 +6,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 const origin = process.env.AUDIT_URL || "http://localhost:3000";
 const paths = [
   "/",
-  "/projeto/viagem-automatizada",
-  "/projeto/demo-turnover",
-  "/projeto/sonora-inteligencia-vocal",
-  "/projeto/coleta-pracas-pedagio",
+  "/en",
+  "/projetos",
+  "/en/project/sonora-inteligencia-vocal",
+  "/dashboards",
 ];
 await mkdir(".reports", { recursive: true });
 const browser = await chromium.launch({
@@ -26,7 +26,7 @@ try {
         port: 9223,
         output: ["json", "html"],
         logLevel: "error",
-        onlyCategories: ["performance", "accessibility"],
+        onlyCategories: ["performance", "accessibility", "seo"],
       },
       desktopConfig,
     );
@@ -38,6 +38,7 @@ try {
       accessibility: Math.round(
         result.lhr.categories.accessibility.score * 100,
       ),
+      seo: Math.round(result.lhr.categories.seo.score * 100),
       lcp: result.lhr.audits["largest-contentful-paint"].displayValue,
       tbt: result.lhr.audits["total-blocking-time"].displayValue,
       cls: result.lhr.audits["cumulative-layout-shift"].displayValue,
@@ -53,7 +54,7 @@ try {
       2,
     ),
   );
-  if (summary.some((run) => run.performance <= 90 || run.accessibility <= 90))
+  if (summary.some((run) => run.performance < 90 || run.accessibility < 95 || run.seo < 95))
     process.exitCode = 1;
 } finally {
   await browser.close();
