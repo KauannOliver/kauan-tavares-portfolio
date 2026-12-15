@@ -2,13 +2,14 @@
 
 A content-driven portfolio for automation, software development and data projects.
 
-**Next.js, React, TypeScript, React Three Fiber, GSAP, Framer Motion, Lenis**
+**Next.js, React, TypeScript e Three.js**
 
 ## What it does
 
-- Typed project catalog with combined filters, derived metrics and individual case pages.
-- Accessible dashboard modal loads an iframe only after an explicit open action.
-- Responsive control-center identity, motion preferences, static fallbacks and generated metadata.
+- Portfólio K1 em português na raiz e em inglês em `/en`.
+- Catálogo de 47 projetos com filtros por acesso, contexto, categoria e tecnologia em `/projetos` e `/en/projects`.
+- Quatro simulações com dados fictícios e oito painéis Power BI que carregam após o clique.
+- Tema claro opcional, preferência de movimento, navegação por teclado e metadados por idioma.
 
 ## Workflow
 
@@ -37,9 +38,9 @@ Environment names declared by the included examples (values must be supplied loc
 
 ## Boundaries and limitations
 
-The published demonstrations use fictitious data, as confirmed by the author. Third-party dashboards still depend on the external service. Editorial pending fields are tracked by the validator. This repository update does not deploy the website.
+The published demonstrations use fictitious data, as confirmed by the author. Third-party dashboards still depend on the external service. Editorial pending fields are tracked by the validator. Publishing is a separate step from pushing to GitHub.
 
-This is a source snapshot, not a claim of production readiness. Business results, dates and unmeasured performance are intentionally not asserted. Application UI language is preserved.
+O conteúdo público usa os dados editoriais confirmados e identifica as demonstrações fictícias. As pendências editoriais continuam em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## License
 
@@ -47,4 +48,4 @@ Original application code is available under the [MIT license](LICENSE). Third-p
 
 ## Verification record
 
-See [snapshot checks and remaining limitations](docs/VERIFICATION.md).
+A [segunda entrega](docs/specs/0002-estudos-de-caso/spec.md) inclui [evidências de verificação](docs/specs/0002-estudos-de-caso/verification.md). Veja também os [requisitos da entrega K1](docs/specs/0001-portfolio-k1/spec.md), as [verificações da publicação](docs/specs/0001-portfolio-k1/verification.md) e o [registro do snapshot anterior](docs/VERIFICATION.md).
