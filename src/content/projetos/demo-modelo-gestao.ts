@@ -1,25 +1,25 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [demo-modelo-gestao.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
-// PENDENTE: [demo-modelo-gestao.narrativa] Informar: problema, solucao, comoFoiFeito, impacto, aprendizado.
+// PENDENTE: [demo-modelo-gestao.metadados] Confirmar ano e estado de produção.
 const projeto: Projeto = {
   slug: "demo-modelo-gestao",
   nome: "Modelo de gestão",
-  participacao: "Reuni indicadores de gestão em uma visão de acompanhamento. A demonstração convida o leitor a escolher qual indicador investigar primeiro em uma reunião de resultados.",
+  status: "publicado",
+  contexto: "corporativo",
+  categorias: ["power-bi"],
+  relatorioReservado: true,
+  ordem: 22,
+  resumo: "Visão gerencial para leitura consolidada de desempenho.",
+  problema: "Análises fragmentadas dificultam a comparação de resultados em reuniões de acompanhamento.",
+  participacao: "Reuni as informações de gestão em uma estrutura voltada à leitura executiva.",
+  solucao: "O estudo combina visão geral, comparação entre períodos e navegação por temas de desempenho.",
+  tecnologias: ["Power BI"],
   pipeline: [
-    { label: "Abrir painel", icone: "circle" },
-    { label: "Explorar dados fictícios", icone: "circle" },
-    { label: "Interpretar indicadores", icone: "circle" },
+    { label: "Preparação das informações", icone: "circle" },
+    { label: "Consolidação gerencial", icone: "circle" },
+    { label: "Análise por tema", icone: "circle" },
   ],
   relacionados: ["bi-executivo-orcamento-desvios", "demo-gestao-projetos"],
-  status: "publicado",
-  contexto: "pessoal",
-  categorias: ["power-bi"],
-  ordem: 22,
-  resumo: "Explore indicadores de desempenho para orientar uma reunião de acompanhamento.",
-  tecnologias: ["Power BI"],
-  powerBiUrl:
-    "https://app.powerbi.com/view?r=eyJrIjoiZGQ1NTA0ZGQtZmY3MS00Y2QwLWIxNjYtMGI3MmZlMTVlYTAxIiwidCI6IjI0NTkxYjYxLWRlMmUtNDljNC04ZDRhLWNkYWQyODU3MTMzOCJ9",
 };
 
 export default projeto;

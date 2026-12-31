@@ -1,25 +1,25 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [demo-banco-horas.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
-// PENDENTE: [demo-banco-horas.narrativa] Informar: problema, solucao, comoFoiFeito, impacto, aprendizado.
+// PENDENTE: [demo-banco-horas.metadados] Confirmar ano e estado de produção.
 const projeto: Projeto = {
   slug: "demo-banco-horas",
   nome: "Banco de horas",
-  participacao: "Organizei uma leitura de saldos de horas com dados fictícios. O exercício é identificar onde há acúmulo de horas e onde o saldo precisa ser recomposto.",
+  status: "publicado",
+  contexto: "corporativo",
+  categorias: ["power-bi"],
+  relatorioReservado: true,
+  ordem: 17,
+  resumo: "Acompanhamento de saldos e movimentações de horas em uma visão consolidada.",
+  problema: "Saldos vistos isoladamente dificultam entender como as horas variaram ao longo do tempo.",
+  participacao: "Estruturei a leitura de saldos e movimentos por período.",
+  solucao: "O estudo apresenta a evolução dos saldos e permite alternar entre visão geral e recortes analíticos.",
+  tecnologias: ["Power BI"],
   pipeline: [
-    { label: "Abrir painel", icone: "circle" },
-    { label: "Explorar dados fictícios", icone: "circle" },
-    { label: "Interpretar indicadores", icone: "circle" },
+    { label: "Organização dos registros", icone: "circle" },
+    { label: "Consolidação por período", icone: "circle" },
+    { label: "Análise dos saldos", icone: "circle" },
   ],
   relacionados: ["demo-headcount", "demo-turnover"],
-  status: "publicado",
-  contexto: "pessoal",
-  categorias: ["power-bi"],
-  ordem: 17,
-  resumo: "Explore saldos de horas em uma equipe fictícia e identifique situações que pedem revisão.",
-  tecnologias: ["Power BI"],
-  powerBiUrl:
-    "https://app.powerbi.com/view?r=eyJrIjoiZWY4ZDYxYjctNzgzNS00NDA0LWI1MzYtOWRkYzI3OGQxZmFmIiwidCI6IjI0NTkxYjYxLWRlMmUtNDljNC04ZDRhLWNkYWQyODU3MTMzOCJ9",
 };
 
 export default projeto;

@@ -26,7 +26,7 @@ const projeto: Projeto = {
   // pipeline: [{ label: "", icone: "database" }],
   // subcases: [{ titulo: "Descrição genérica do setor", descricao: "" }],
   // metricas: [{ valor: "", rotulo: "" }], // Apenas números verificados.
-  // powerBiUrl: "", // URL pública app.powerbi.com/view?r=...
+  // relatorioReservado: true, // Estudo da coleção Power BI com relatório reservado.
   // links: { github: "", demo: "", video: "" },
   // imagens: [], // Caminhos locais /previews/... ou URLs HTTPS.
   // relacionados: [], // Slugs já registrados, sem nomes de clientes.

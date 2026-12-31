@@ -1,25 +1,25 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [demo-aderencia-cargo.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
-// PENDENTE: [demo-aderencia-cargo.narrativa] Informar: problema, solucao, comoFoiFeito, impacto, aprendizado.
+// PENDENTE: [demo-aderencia-cargo.metadados] Confirmar ano e estado de produção.
 const projeto: Projeto = {
   slug: "demo-aderencia-cargo",
   nome: "Aderência ao cargo",
-  participacao: "Preparei uma análise de aderência com dados fictícios. A pergunta que orienta a leitura é onde o perfil observado se distancia do esperado para o cargo.",
+  status: "publicado",
+  contexto: "corporativo",
+  categorias: ["power-bi"],
+  relatorioReservado: true,
+  ordem: 16,
+  resumo: "Uma leitura de aderência ao cargo para apoiar conversas de desenvolvimento.",
+  problema: "Comparar expectativas do cargo e informações de avaliação de forma consistente.",
+  participacao: "Organizei a informação em uma visão voltada à leitura das diferenças entre perfil e função.",
+  solucao: "O estudo reúne dimensões de avaliação e permite comparar resultados por recortes gerais.",
+  tecnologias: ["Power BI"],
   pipeline: [
-    { label: "Abrir painel", icone: "circle" },
-    { label: "Explorar dados fictícios", icone: "circle" },
-    { label: "Interpretar indicadores", icone: "circle" },
+    { label: "Organização das dimensões", icone: "circle" },
+    { label: "Preparação dos dados", icone: "circle" },
+    { label: "Comparação de perfis", icone: "circle" },
   ],
   relacionados: ["demo-headcount", "demo-turnover"],
-  status: "publicado",
-  contexto: "pessoal",
-  categorias: ["power-bi"],
-  ordem: 16,
-  resumo: "Compare o perfil observado com as expectativas do cargo em um cenário de avaliação fictício.",
-  tecnologias: ["Power BI"],
-  powerBiUrl:
-    "https://app.powerbi.com/view?r=eyJrIjoiZmIxYzY4NzItYzk5Zi00Njg2LTg2OGQtZDlkOTlkMDAxYjdlIiwidCI6IjI0NTkxYjYxLWRlMmUtNDljNC04ZDRhLWNkYWQyODU3MTMzOCJ9",
 };
 
 export default projeto;

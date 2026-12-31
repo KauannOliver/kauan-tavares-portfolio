@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, ChartNoAxesCombined, Code2, Mail, Workflow } from "lucide-react";
 import { getDestaques, metricasCatalogo, tecnologiaContagens } from "@/lib/catalogo";
 import { perfil } from "@/content/perfil";
-import { choose, pagePath, type Locale } from "./locale";
+import { choose, pagePath, powerBiTitle, type Locale } from "./locale";
 import { localizeProject, profileCopy } from "./content";
 import { Brand } from "./shell";
 import { CopyAction } from "./actions";
@@ -54,7 +54,7 @@ export function Home({ locale }: { locale: Locale }) {
       {[
         [metrics.projetos, local("Projetos publicados", "Published projects")],
         [metrics.automacoes, local("Automações", "Automations")],
-        [metrics.dashboards, local("Demos de Power BI", "Power BI demos")],
+        [metrics.estudosPowerBi, powerBiTitle(locale)],
         [metrics.tecnologias, local("Tecnologias", "Technologies")],
       ].map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
     </div>
@@ -78,9 +78,9 @@ export function Home({ locale }: { locale: Locale }) {
       </div>
     </section>
     <section className="section wrap lab-cta" id="dashboards">
-      <div><p className="kicker">Power BI</p><h2>{local("Laboratório de dados", "Data lab")}</h2>
-        <p>{local("Explore oito painéis interativos, de operações e projetos a indicadores de pessoas. Os relatórios usam dados fictícios.", "Explore eight interactive dashboards, from operations and projects to workforce reporting. The reports use fictional data.")}</p>
-        <Link className="button secondary" href={pagePath(locale, "lab")}>{local("Explorar painéis", "Explore dashboards")}<ArrowUpRight size={18} /></Link>
+      <div><p className="kicker">Power BI</p><h2>{powerBiTitle(locale)}</h2>
+        <p>{local("Conheça os objetivos, os desafios e as soluções de oito trabalhos em análise de dados, de logística à gestão de pessoas.", "Read about the goals, challenges and solutions of eight analytics projects, from logistics to workforce planning.")}</p>
+        <Link className="button secondary" href={pagePath(locale, "lab")}>{local("Ler estudos de caso", "Read case studies")}<ArrowUpRight size={18} /></Link>
       </div>
       <div className="lab-art" aria-hidden="true"><div /><div /><div /><div /><div /><div /><div /></div>
     </section>

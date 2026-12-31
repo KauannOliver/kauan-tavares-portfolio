@@ -1,25 +1,25 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [demo-headcount.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
-// PENDENTE: [demo-headcount.narrativa] Informar: problema, solucao, comoFoiFeito, impacto, aprendizado.
+// PENDENTE: [demo-headcount.metadados] Confirmar ano e estado de produção.
 const projeto: Projeto = {
   slug: "demo-headcount",
   nome: "Headcount",
-  participacao: "Montei uma visão de quadro de pessoal com dados simulados. O objetivo é interpretar o tamanho do quadro sem confundir quantidade de pessoas com movimentações de entrada e saída.",
+  status: "publicado",
+  contexto: "corporativo",
+  categorias: ["power-bi"],
+  relatorioReservado: true,
+  ordem: 21,
+  resumo: "Acompanhamento do quadro de pessoal e de sua evolução no tempo.",
+  problema: "Mudanças no quadro precisam ser entendidas em conjunto com a distribuição de pessoas.",
+  participacao: "Modelei a leitura do quadro ao longo do tempo, com recortes agregados de composição.",
+  solucao: "O estudo permite comparar períodos e observar a distribuição do quadro em nível agregado.",
+  tecnologias: ["Power BI"],
   pipeline: [
-    { label: "Abrir painel", icone: "circle" },
-    { label: "Explorar dados fictícios", icone: "circle" },
-    { label: "Interpretar indicadores", icone: "circle" },
+    { label: "Organização da base", icone: "circle" },
+    { label: "Consolidação por período", icone: "circle" },
+    { label: "Análise do quadro", icone: "circle" },
   ],
   relacionados: ["demo-turnover", "demo-aderencia-cargo"],
-  status: "publicado",
-  contexto: "pessoal",
-  categorias: ["power-bi"],
-  ordem: 21,
-  resumo: "Analise o tamanho do quadro de pessoal em um cenário de gestão de pessoas.",
-  tecnologias: ["Power BI"],
-  powerBiUrl:
-    "https://app.powerbi.com/view?r=eyJrIjoiYjc3ZjkwYzUtNzBkNi00ZTEzLWI1NzktNTM1YWE1MTA2NTRlIiwidCI6IjI0NTkxYjYxLWRlMmUtNDljNC04ZDRhLWNkYWQyODU3MTMzOCJ9",
 };
 
 export default projeto;

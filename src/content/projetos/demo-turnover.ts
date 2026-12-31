@@ -1,25 +1,25 @@
 import type { Projeto } from "../tipos";
 
-// PENDENTE: [demo-turnover.metadados] Confirmar ano, estado de produção, métricas reais e links adicionais.
-// PENDENTE: [demo-turnover.narrativa] Informar: problema, solucao, comoFoiFeito, impacto, aprendizado.
+// PENDENTE: [demo-turnover.metadados] Confirmar ano e estado de produção.
 const projeto: Projeto = {
   slug: "demo-turnover",
   nome: "Turnover",
-  participacao: "Organizei a leitura de rotatividade em torno dos desligamentos. A análise ganha contexto quando o leitor considera também o tamanho do quadro de pessoas.",
+  status: "publicado",
+  contexto: "corporativo",
+  categorias: ["power-bi"],
+  relatorioReservado: true,
+  ordem: 23,
+  resumo: "Análise de desligamentos e evolução da rotatividade em nível agregado.",
+  problema: "Eventos pontuais precisam de contexto para que tendências de rotatividade possam ser interpretadas.",
+  participacao: "Organizei a análise histórica de desligamentos em conjunto com a evolução do quadro.",
+  solucao: "O estudo facilita a comparação entre períodos e a exploração de tendências de rotatividade.",
+  tecnologias: ["Power BI"],
   pipeline: [
-    { label: "Abrir painel", icone: "circle" },
-    { label: "Explorar dados fictícios", icone: "circle" },
-    { label: "Interpretar indicadores", icone: "circle" },
+    { label: "Organização dos registros", icone: "circle" },
+    { label: "Agregação por período", icone: "circle" },
+    { label: "Análise de tendências", icone: "circle" },
   ],
   relacionados: ["demo-headcount", "demo-aderencia-cargo"],
-  status: "publicado",
-  contexto: "pessoal",
-  categorias: ["power-bi"],
-  ordem: 23,
-  resumo: "Examine desligamentos e rotatividade em um cenário fictício de gestão de pessoas.",
-  tecnologias: ["Power BI"],
-  powerBiUrl:
-    "https://app.powerbi.com/view?r=eyJrIjoiMzIzM2ExNWYtOTVhZS00MTEzLWEwMTYtZWVhMTE0YWI0ZTU5IiwidCI6IjI0NTkxYjYxLWRlMmUtNDljNC04ZDRhLWNkYWQyODU3MTMzOCJ9",
 };
 
 export default projeto;

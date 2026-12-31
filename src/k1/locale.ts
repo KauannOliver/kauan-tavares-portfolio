@@ -19,3 +19,6 @@ export function categoryName(locale: Locale, id: string, label: string) {
 }
 export const contextName = (locale: Locale, context: string) =>
   context === "corporativo" ? choose(locale, "Corporativo", "Corporate") : choose(locale, "Pessoal", "Personal");
+
+export const powerBiTitle = (locale: Locale) =>
+  choose(locale, "Estudos de Power BI", "Power BI case studies");

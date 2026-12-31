@@ -11,8 +11,8 @@ test("R1/R2 páginas localizadas, marca, tema persistente e navegação por coma
   await expect(page.locator(".hero .logo-light")).toBeVisible();
   await page.keyboard.press("Control+k");
   await expect(page.getByRole("dialog", { name: "Comandos" })).toBeVisible();
-  await page.getByRole("searchbox", { name: "Buscar destino" }).fill("laboratorio");
-  await expect(page.getByRole("dialog").getByRole("link", { name: "Laboratório" })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Buscar destino" }).fill("power bi");
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Power BI" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Comandos" })).toHaveCount(0);
   await page.getByRole("link", { name: "EN English" }).click();
@@ -75,31 +75,35 @@ test("R4/AB-03 simulações alteram o fluxo, cronograma e transcrição", async 
   await expect(page.getByRole("button", { name: "Pause audio" })).toBeVisible();
 });
 
-test("R5/AB-02 Power BI carrega após clique, fecha com Escape e restaura foco", async ({ page }) => {
-  let reportRequests = 0;
-  await page.route("https://app.powerbi.com/**", route => {
-    reportRequests++;
-    return route.fulfill({ contentType: "text/html", body: "<html><body>Relatório de teste</body></html>" });
+test("oito estudos de Power BI sem incorporação nos dois idiomas", async ({ page }) => {
+  const reportRequests: string[] = [];
+  page.on("request", request => {
+    if (new URL(request.url()).hostname.endsWith(".powerbi.com")) reportRequests.push(request.url());
   });
-  await page.goto("/en/dashboards");
-  await expect(page.getByRole("button", { name: /Open dashboard/ })).toHaveCount(8);
-  await expect(page.locator("iframe")).toHaveCount(0);
-  expect(reportRequests).toBe(0);
-  const launch = page.getByRole("button", { name: /Open dashboard.*Turnover/ });
-  await launch.click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("button", { name: "Close dashboard" })).toBeFocused();
-  await expect(dialog.getByText("Fictional data", { exact: true })).toBeVisible();
-  await expect(dialog.locator("iframe")).toHaveCount(1);
-  await expect.poll(() => reportRequests).toBe(1);
-  await page.keyboard.press("Escape");
-  await expect(page.locator("iframe")).toHaveCount(0);
-  await expect(launch).toBeFocused();
+  for (const [path, title, note] of [
+    ["/dashboards", "Estudos de Power BI", "O relatório original é reservado por confidencialidade."],
+    ["/en/dashboards", "Power BI case studies", "The original report is withheld for confidentiality."],
+  ]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: title + "." })).toBeVisible();
+    const links = page.locator(".project-tile h2 a");
+    await expect(links).toHaveCount(8);
+    const paths = await links.evaluateAll(nodes => nodes.map(node => node.getAttribute("href")!));
+    await links.first().click();
+    for (const [index, study] of paths.entries()) {
+      if (index > 0) await page.goto(study);
+      await expect(page.getByText(note, { exact: true })).toBeVisible();
+      await expect(page.locator("#problema, #participacao, #solucao, #fluxo")).toHaveCount(4);
+      await expect(page.locator("iframe, a[href*=\"powerbi.com\"]")).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+    }
+  }
+  expect(reportRequests).toEqual([]);
 });
 
 test("R1 acessibilidade nos temas e movimento reduzido", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const path of ["/", "/en/projects", "/dashboards", "/en/project/viagem-automatizada"]) {
+  for (const path of ["/", "/en/projects", "/dashboards", "/en/project/demo-turnover", "/en/project/viagem-automatizada"]) {
     await page.goto(path);
     for (const isLight of [false, true]) {
       const theme = page.getByRole("button", { name: path.startsWith("/en") ? "Light theme" : "Tema claro" });

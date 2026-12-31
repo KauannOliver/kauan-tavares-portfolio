@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getProjeto } from "@/lib/catalogo";
 import { localizeProject, profileCopy } from "@/k1/content";
-import { choose } from "@/k1/locale";
+import { choose, powerBiTitle } from "@/k1/locale";
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   const source = kind === "case" ? getProjeto(params.get("slug") ?? "") : undefined;
   if (kind === "case" && !source) return new Response(null, { status: 404 });
   const project = source && localizeProject(source, locale);
-  const title = project?.nome ?? (kind === "catalog" ? choose(locale, "Projetos", "Projects") : kind === "lab" ? choose(locale, "Laboratório de dados", "Data lab") : copy.role);
+  const title = project?.nome ?? (kind === "catalog" ? choose(locale, "Projetos", "Projects") : kind === "lab" ? powerBiTitle(locale) : copy.role);
   const description = (project?.resumo ?? copy.pitch).slice(0, 205);
   const brand = await readFile(join(process.cwd(), "src", "app", "icon.png"));
   return new ImageResponse(

@@ -26,7 +26,7 @@ export interface Projeto {
   pipeline?: { label: string; icone: string }[];
   subcases?: { titulo: string; descricao: string }[];
   metricas?: { valor: string; rotulo: string }[];
-  powerBiUrl?: string;
+  relatorioReservado?: true;
   links?: { github?: string; demo?: string; video?: string };
   imagens?: string[];
   relacionados?: string[];
@@ -40,7 +40,7 @@ export type ProjetoCard = Pick<
   | "categorias"
   | "resumo"
   | "tecnologias"
-  | "powerBiUrl"
+  | "relatorioReservado"
   | "links"
   | "automacao"
   | "ano"

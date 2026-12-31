@@ -107,7 +107,8 @@ const demos = new Set(["geolocalizacao-navegador", "visao-computacional-motorist
 
 export function projectKind(project: ProjetoCard, locale: Locale) {
   if (prototypes.has(project.slug)) return choose(locale, "Protótipo", "Prototype");
-  if (project.powerBiUrl || demos.has(project.slug)) return choose(locale, "Demonstração", "Demo");
+  if (project.relatorioReservado) return choose(locale, "Estudo de caso", "Case study");
+  if (demos.has(project.slug)) return choose(locale, "Demonstração", "Demo");
   if (project.automacao) return choose(locale, "Automação", "Automation");
   if (project.categorias[0] === "power-bi" || project.slug === "painel-manutencao-frota") return "Dashboard";
   return choose(locale, "Produto", "Product");
@@ -117,7 +118,8 @@ export function Cover({ project, variant }: { project: ProjetoCard; variant: num
   const Icon = icons[project.slug] ?? PanelsTopLeft;
   const number = Object.keys(icons).indexOf(project.slug);
   return <div className="cover" aria-hidden="true">
-    <ProjectVisual category={project.categorias[0]} variant={number < 0 ? variant : number} />
+    {project.relatorioReservado ? <div className="project-visual report-cover" />
+      : <ProjectVisual category={project.categorias[0]} variant={number < 0 ? variant : number} />}
     <div className="cover-symbol"><Icon size={50} strokeWidth={1.45} /></div>
   </div>;
 }

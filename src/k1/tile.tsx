@@ -15,7 +15,6 @@ export function ProjectTile({ project, locale, index, query }: { project: Projet
       <h2><Link href={href}>{project.nome}<ArrowUpRight aria-hidden="true" size={19} /></Link></h2>
       <p>{project.resumo}</p>
       <div className="tags">{project.tecnologias.slice(0, 3).map(item => <span key={item}>{item}</span>)}
-        {project.powerBiUrl && <span>{choose(locale, "Demo Power BI", "Power BI demo")}</span>}
       </div>
       {project.links && <div className="tile-links">
         {project.links.github && <a href={project.links.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} /></a>}

@@ -2,22 +2,6 @@ import { categorias } from "../content/categorias";
 import { getTecnologia } from "../content/tecnologias";
 import type { Projeto } from "../content/tipos";
 
-export function powerBiUrlValida(valor: string) {
-  try {
-    const url = new URL(valor);
-    return (
-      url.protocol === "https:" &&
-      url.hostname === "app.powerbi.com" &&
-      !url.port &&
-      url.pathname === "/view" &&
-      !!url.searchParams.get("r") &&
-      !url.username &&
-      !url.password
-    );
-  } catch {
-    return false;
-  }
-}
 export function validarProjetos(projetos: Projeto[]) {
   const erros: string[] = [];
   const avisos: string[] = [];
@@ -62,8 +46,10 @@ export function validarProjetos(projetos: Projeto[]) {
     for (const slug of p.relacionados ?? [])
       if (!projetos.some((item) => item.slug === slug))
         erros.push(`${ref}: relacionado inexistente: ${slug}.`);
-    if (p.powerBiUrl && !powerBiUrlValida(p.powerBiUrl))
-      erros.push(`${ref}: URL Power BI inválida.`);
+    if (p.relatorioReservado && (!p.categorias?.includes("power-bi") || p.contexto !== "corporativo"))
+      erros.push(`${ref}: relatório reservado exige um estudo corporativo de Power BI.`);
+    if (p.relatorioReservado && (p.imagens?.length || Object.keys(p.links ?? {}).length))
+      erros.push(`${ref}: estudo com relatório reservado deve usar conteúdo editorial local.`);
     for (const url of Object.values(p.links ?? {})) {
       try {
         if (new URL(url).protocol !== "https:")

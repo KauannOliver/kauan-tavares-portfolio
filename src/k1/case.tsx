@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { DashboardLauncher } from "@/components/dashboards/DashboardLauncher";
+import { ArrowLeft, ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
 import { getCategoria } from "@/content/categorias";
 import { getProjeto, paraCard, projetosPublicados } from "@/lib/catalogo";
 import { localizeProject } from "./content";
@@ -60,8 +59,11 @@ export function Case({ locale, slug }: { locale: Locale; slug: string }) {
     <div className="case-back"><Suspense fallback={<Link className="text-link" href={pagePath(locale, "catalog")}><ArrowLeft size={17} />{local("Todos os projetos", "All projects")}</Link>}><BackLink locale={locale} restore /></Suspense></div>
     <div className="case-hero">
       <div className="page-intro"><p className="kicker">{specialty(slug, locale) ?? categoryName(locale, category.id, category.label)} · {projectKind(project, locale)} · {contextName(locale, project.contexto)}{project.ano && ` · ${project.ano}`}</p><h1>{project.nome}</h1><p>{project.resumo}</p>
+        {project.relatorioReservado && <p className="confidentiality-note">
+          <LockKeyhole aria-hidden="true" size={15} />
+          {local("O relatório original é reservado por confidencialidade.", "The original report is withheld for confidentiality.")}
+        </p>}
         <div className="case-actions">
-          {project.powerBiUrl && <DashboardLauncher nome={project.nome} url={project.powerBiUrl} locale={locale} />}
           {external.map(({ name, href }) => <a className="button secondary" key={name} href={href} target="_blank" rel="noopener noreferrer">{name}<ArrowUpRight size={17} /></a>)}
           <CopyAction locale={locale} />
         </div>

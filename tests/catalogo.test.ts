@@ -18,7 +18,6 @@ import {
   extrairPendencias,
   renderPendencias,
   validarProjetos,
-  powerBiUrlValida,
 } from "../src/lib/validacao";
 import type { Projeto } from "../src/content/tipos";
 import { validateEnglish } from "../src/k1/content";
@@ -41,10 +40,10 @@ test("R4 cronograma usa a prioridade e a capacidade selecionadas", () => {
   ]);
 });
 
-test("catálogo aprovado tem 47 publicações, oito demos e contagens derivadas", () => {
+test("catálogo aprovado tem 47 publicações, oito estudos de Power BI e contagens derivadas", () => {
   assert.deepEqual(metricasCatalogo(), {
     projetos: 47,
-    dashboards: 8,
+    estudosPowerBi: 8,
     automacoes: 13,
     tecnologias: 73,
   });
@@ -55,8 +54,8 @@ test("catálogo aprovado tem 47 publicações, oito demos e contagens derivadas"
   );
   assert.equal(
     todosProjetos
-      .filter((p) => p.powerBiUrl)
-      .every((p) => p.contexto === "pessoal"),
+      .filter((p) => p.relatorioReservado)
+      .every((p) => p.contexto === "corporativo"),
     true,
   );
 });
@@ -156,16 +155,12 @@ test("blocos narrativos podem estar ausentes e tecnologias pode ser lista vazia"
   };
   assert.deepEqual(validarProjetos([projeto]), { erros: [], avisos: [] });
 });
-test("Power BI exige HTTPS, host e caminho autorizados", () => {
-  for (const url of [
-    "javascript:alert(1)",
-    "https://app.powerbi.com.evil.test/view?r=x",
-    "http://app.powerbi.com/view?r=x",
-    "https://app.powerbi.com/view",
-    "https://user:pass@app.powerbi.com/view?r=x",
-  ])
-    assert.equal(powerBiUrlValida(url), false);
-  assert.equal(powerBiUrlValida("https://app.powerbi.com/view?r=token"), true);
+test("estudos de Power BI reservados rejeitam links de relatório e imagens", () => {
+  const study = todosProjetos.find((project) => project.relatorioReservado)!;
+  for (const extra of [{ links: { demo: "https://app.powerbi.com/" } }, { imagens: ["/captura.png"] }]) {
+    const { erros } = validarProjetos([{ ...study, ...extra }, ...todosProjetos.filter(p => p !== study)]);
+    assert.ok(erros.some(error => error.startsWith(study.slug)));
+  }
 });
 test("pendências têm IDs estáveis e documento determinístico sincronizável", () => {
   const itens = extrairPendencias(
@@ -233,7 +228,7 @@ test("Python, contexto e tecnologia combinam; o portal não adiciona dashboards 
     ["visao-computacional-motorista"],
   );
   assert.equal(
-    todosProjetos.find((p) => p.slug === "portal-indicadores")?.powerBiUrl,
+    todosProjetos.find((p) => p.slug === "portal-indicadores")?.relatorioReservado,
     undefined,
   );
   assert.equal(validarProjetos(todosProjetos).avisos.length, 0);
@@ -269,7 +264,7 @@ test("slugs anteriores preservados, exclusões e conteúdo público sem caminhos
   const slugs = new Set(todosProjetos.map((p) => p.slug));
   for (const slug of antigos) assert.ok(slugs.has(slug), slug);
   assert.equal(slugs.size, 47);
-  assert.equal(todosProjetos.filter((p) => !p.powerBiUrl).length, 39);
+  assert.equal(todosProjetos.filter((p) => !p.relatorioReservado).length, 39);
   const conteudo = JSON.stringify(todosProjetos);
   assert.doesNotMatch(conteudo, /openclaude|torre de controle|torre-controle/i);
   assert.doesNotMatch(

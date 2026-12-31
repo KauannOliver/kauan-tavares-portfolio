@@ -82,43 +82,35 @@ Gerado dos comentários `// PENDENTE:`. Atualize os arquivos de conteúdo e exec
 
 ## demo-aderencia-cargo
 
-- [ ] **demo-aderencia-cargo.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-aderencia-cargo.ts`)
-- [ ] **demo-aderencia-cargo.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-aderencia-cargo.ts`)
+- [ ] **demo-aderencia-cargo.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-aderencia-cargo.ts`)
 
 ## demo-banco-horas
 
-- [ ] **demo-banco-horas.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-banco-horas.ts`)
-- [ ] **demo-banco-horas.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-banco-horas.ts`)
+- [ ] **demo-banco-horas.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-banco-horas.ts`)
 
 ## demo-frota-terceiro-rodoviario
 
-- [ ] **demo-frota-terceiro-rodoviario.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-frota-terceiro-rodoviario.ts`)
-- [ ] **demo-frota-terceiro-rodoviario.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-frota-terceiro-rodoviario.ts`)
+- [ ] **demo-frota-terceiro-rodoviario.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-frota-terceiro-rodoviario.ts`)
 
 ## demo-gestao-nfe
 
-- [ ] **demo-gestao-nfe.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-gestao-nfe.ts`)
-- [ ] **demo-gestao-nfe.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-gestao-nfe.ts`)
+- [ ] **demo-gestao-nfe.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-gestao-nfe.ts`)
 
 ## demo-gestao-projetos
 
-- [ ] **demo-gestao-projetos.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-gestao-projetos.ts`)
-- [ ] **demo-gestao-projetos.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-gestao-projetos.ts`)
+- [ ] **demo-gestao-projetos.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-gestao-projetos.ts`)
 
 ## demo-headcount
 
-- [ ] **demo-headcount.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-headcount.ts`)
-- [ ] **demo-headcount.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-headcount.ts`)
+- [ ] **demo-headcount.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-headcount.ts`)
 
 ## demo-modelo-gestao
 
-- [ ] **demo-modelo-gestao.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-modelo-gestao.ts`)
-- [ ] **demo-modelo-gestao.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-modelo-gestao.ts`)
+- [ ] **demo-modelo-gestao.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-modelo-gestao.ts`)
 
 ## demo-turnover
 
-- [ ] **demo-turnover.metadados** — Confirmar ano, estado de produção, métricas reais e links adicionais. (`src/content/projetos/demo-turnover.ts`)
-- [ ] **demo-turnover.narrativa** — Informar: problema, solucao, comoFoiFeito, impacto, aprendizado. (`src/content/projetos/demo-turnover.ts`)
+- [ ] **demo-turnover.metadados** — Confirmar ano e estado de produção. (`src/content/projetos/demo-turnover.ts`)
 
 ## desvios-orcamento-relatorio-gestor
 

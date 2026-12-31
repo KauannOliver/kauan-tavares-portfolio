@@ -11,8 +11,8 @@ export const todosProjetos: Projeto[] = Object.values(registro).sort(
 export const publicados = (projetos: Projeto[] = todosProjetos) =>
   projetos.filter((projeto) => projeto.status === "publicado");
 export const projetosPublicados = publicados();
-export const dashboards = projetosPublicados.filter(
-  (projeto) => projeto.powerBiUrl,
+export const estudosPowerBi = projetosPublicados.filter(
+  (projeto) => projeto.relatorioReservado,
 );
 export const categoriasAtivas = categorias.filter((categoria) =>
   projetosPublicados.some((projeto) =>
@@ -25,7 +25,7 @@ export function metricasCatalogo(projetos: Projeto[] = todosProjetos) {
   const lista = publicados(projetos);
   return {
     projetos: lista.length,
-    dashboards: lista.filter((p) => p.powerBiUrl).length,
+    estudosPowerBi: lista.filter((p) => p.relatorioReservado).length,
     automacoes: lista.filter((p) => p.automacao === true).length,
     tecnologias: new Set(
       lista.flatMap((p) => p.tecnologias.map((t) => t.toLowerCase())),
@@ -63,7 +63,7 @@ export function paraCard({
   categorias,
   resumo,
   tecnologias,
-  powerBiUrl,
+  relatorioReservado,
   links,
   automacao,
   ano,
@@ -76,7 +76,7 @@ export function paraCard({
     categorias,
     resumo,
     tecnologias,
-    powerBiUrl,
+    relatorioReservado,
     links,
     automacao,
     ano,

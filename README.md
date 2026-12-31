@@ -8,7 +8,7 @@ A content-driven portfolio for automation, software development and data project
 
 - Portfólio K1 em português na raiz e em inglês em `/en`.
 - Catálogo de 47 projetos com filtros por acesso, contexto, categoria e tecnologia em `/projetos` e `/en/projects`.
-- Quatro simulações com dados fictícios e oito painéis Power BI que carregam após o clique.
+- Quatro simulações com dados fictícios e oito estudos de Power BI com relatórios reservados.
 - Tema claro opcional, preferência de movimento, navegação por teclado e metadados por idioma.
 
 ## Workflow
@@ -38,7 +38,7 @@ Environment names declared by the included examples (values must be supplied loc
 
 ## Boundaries and limitations
 
-The published demonstrations use fictitious data, as confirmed by the author. Third-party dashboards still depend on the external service. Editorial pending fields are tracked by the validator. Publishing is a separate step from pushing to GitHub.
+The published demonstrations use fictitious data, as confirmed by the author. The Power BI collection presents editorial case studies with locally rendered illustrations. Editorial pending fields are tracked by the validator. Publishing is a separate step from pushing to GitHub.
 
 O conteúdo público usa os dados editoriais confirmados e identifica as demonstrações fictícias. As pendências editoriais continuam em [PENDENCIAS.md](PENDENCIAS.md).
 
