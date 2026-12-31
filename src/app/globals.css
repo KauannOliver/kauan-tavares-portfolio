@@ -256,6 +256,9 @@ dialog::backdrop { background: #020812ac; backdrop-filter: blur(6px); }
 .case-content { display: grid; gap: 28px; }
 .case-content section { border-top: 1px solid var(--border); padding-block-start: 22px; }
 .case-content p { color: var(--muted); max-width: 72ch; margin-block-start: 10px; }
+.case-capabilities { display: grid; gap: 8px; list-style: none; padding: 0; margin: 15px 0 0; }
+.case-capabilities li { display: flex; align-items: baseline; gap: 12px; padding: 12px 15px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.case-capabilities li::before { content: ""; width: 6px; height: 6px; flex: none; align-self: center; border-radius: 50%; background: var(--accent); }
 .case-content h2, .case-aside h2, .related > h2 { font-size: clamp(27px, 3.8vw, 45px); }
 .case-aside { border: 1px solid var(--border); padding: 18px; border-radius: var(--radius); background: var(--surface); }
 .case-aside h2 { font-size: 26px; }

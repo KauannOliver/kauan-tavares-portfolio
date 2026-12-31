@@ -25,7 +25,7 @@ export function metricasCatalogo(projetos: Projeto[] = todosProjetos) {
   const lista = publicados(projetos);
   return {
     projetos: lista.length,
-    estudosPowerBi: lista.filter((p) => p.relatorioReservado).length,
+    estudosPowerBi: lista.filter((p) => p.categorias.includes("power-bi")).length,
     automacoes: lista.filter((p) => p.automacao === true).length,
     tecnologias: new Set(
       lista.flatMap((p) => p.tecnologias.map((t) => t.toLowerCase())),

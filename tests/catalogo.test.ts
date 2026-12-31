@@ -8,6 +8,7 @@ import {
   publicados,
   metricasCatalogo,
   tecnologiaContagens,
+  estudosPowerBi,
 } from "../src/lib/catalogo";
 import {
   filtrarProjetos,
@@ -40,14 +41,15 @@ test("R4 cronograma usa a prioridade e a capacidade selecionadas", () => {
   ]);
 });
 
-test("catálogo aprovado tem 47 publicações, oito estudos de Power BI e contagens derivadas", () => {
+test("catálogo tem 47 publicações e dez estudos de Power BI, oito com relatório reservado", () => {
   assert.deepEqual(metricasCatalogo(), {
     projetos: 47,
-    estudosPowerBi: 8,
+    estudosPowerBi: 10,
     automacoes: 13,
     tecnologias: 73,
   });
   assert.equal(validarProjetos(todosProjetos).erros.length, 0);
+  assert.equal(estudosPowerBi.length, 8);
   assert.equal(
     todosProjetos.filter((p) => p.destaque)[0].slug,
     "viagem-automatizada",

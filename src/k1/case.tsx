@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, LockKeyhole } from "lucide-react";
 import { getCategoria } from "@/content/categorias";
+import { projectDetails } from "@/content/project-details";
 import { getProjeto, paraCard, projetosPublicados } from "@/lib/catalogo";
 import { localizeProject } from "./content";
 import { choose, categoryName, contextName, pagePath, type Locale } from "./locale";
@@ -29,6 +30,7 @@ export function Case({ locale, slug }: { locale: Locale; slug: string }) {
   const local = (pt: string, en: string) => choose(locale, pt, en);
   const project = localizeProject(source, locale);
   const category = getCategoria(project.categorias[0])!;
+  const detail = projectDetails[slug][locale];
   const position = projetosPublicados.findIndex(item => item.slug === slug);
   const adjacent = [projetosPublicados[position - 1], projetosPublicados[position + 1]];
   const related = (project.relacionados ?? []).flatMap(slug => {
@@ -45,8 +47,12 @@ export function Case({ locale, slug }: { locale: Locale; slug: string }) {
   ].filter(item => item.text);
   const workflow = local("Fluxo de trabalho", "Workflow");
   const applications = local("Aplicações", "Applications");
+  const overview = local("Visão geral", "Overview");
+  const capabilities = local("Funcionalidades", "Capabilities");
   const contents = [
+    { id: "visao-geral", label: overview },
     ...sections,
+    { id: "funcionalidades", label: capabilities },
     ...(project.pipeline?.length ? [{ id: "fluxo", label: workflow }] : []),
     ...(project.subcases?.length ? [{ id: "aplicacoes", label: applications }] : []),
   ];
@@ -72,7 +78,12 @@ export function Case({ locale, slug }: { locale: Locale; slug: string }) {
     </div>
     <div className="case-body">
       <div className="case-content">
+        <section id="visao-geral"><h2>{overview}</h2><p>{detail.overview}</p></section>
         {sections.map(({ id, label, text }) => <section key={id} id={id}><h2>{label}</h2><p>{text}</p></section>)}
+        <section id="funcionalidades">
+          <h2>{capabilities}</h2>
+          <ul className="case-capabilities">{detail.capabilities.map(item => <li key={item}>{item}</li>)}</ul>
+        </section>
         {project.pipeline?.length ? <section id="fluxo"><h2>{workflow}</h2><ol className="case-flow">{project.pipeline.map(step => <li key={step.label}>{step.label}</li>)}</ol></section> : null}
         {project.subcases?.length ? <section id="aplicacoes"><h2>{applications}</h2>{project.subcases.map(item => <div className="subcase" key={item.titulo}><h3>{item.titulo}</h3>{item.descricao && <p>{item.descricao}</p>}</div>)}</section> : null}
       </div>

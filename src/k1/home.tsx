@@ -79,8 +79,8 @@ export function Home({ locale }: { locale: Locale }) {
     </section>
     <section className="section wrap lab-cta" id="dashboards">
       <div><p className="kicker">Power BI</p><h2>{powerBiTitle(locale)}</h2>
-        <p>{local("Conheça os objetivos, os desafios e as soluções de oito trabalhos em análise de dados, de logística à gestão de pessoas.", "Read about the goals, challenges and solutions of eight analytics projects, from logistics to workforce planning.")}</p>
-        <Link className="button secondary" href={pagePath(locale, "lab")}>{local("Ler estudos de caso", "Read case studies")}<ArrowUpRight size={18} /></Link>
+        <p>{local("Conheça trabalhos em análise de dados, de logística e finanças à gestão de pessoas.", "Explore analytics projects spanning logistics, finance and workforce management.")}</p>
+        <Link className="button secondary" href={`${catalog}?category=power-bi`}>{local("Ver projetos de Power BI", "View Power BI projects")}<ArrowUpRight size={18} /></Link>
       </div>
       <div className="lab-art" aria-hidden="true"><div /><div /><div /><div /><div /><div /><div /></div>
     </section>

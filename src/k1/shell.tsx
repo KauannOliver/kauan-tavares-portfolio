@@ -35,7 +35,6 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const catalog = pagePath(locale, "catalog");
   const items = [
     { href: catalog, title: local("Projetos", "Projects"), arrow: ArrowUpRight },
-    { href: pagePath(locale, "lab"), title: "Power BI", arrow: ArrowUpRight },
     { href: `${home}#sobre`, title: local("Sobre", "About"), arrow: ArrowDownRight },
     { href: `${home}#contato`, title: local("Contato", "Contact"), arrow: ArrowDownRight },
   ];

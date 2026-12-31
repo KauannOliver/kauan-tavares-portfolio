@@ -1,6 +1,7 @@
 import type { Projeto } from "@/content/tipos";
 import { perfil } from "@/content/perfil";
 import { english } from "@/content/projects-en";
+import { projectDetails } from "@/content/project-details";
 import { projetosPublicados } from "@/lib/catalogo";
 import { choose, type Locale } from "./locale";
 
@@ -22,6 +23,14 @@ export function validateEnglish() {
   const errors: string[] = [];
   const prose = ["participacao", "problema", "solucao", "comoFoiFeito", "impacto", "aprendizado"] as const;
   for (const project of projetosPublicados) {
+    const details = projectDetails[project.slug];
+    for (const locale of ["pt-BR", "en"] as const) {
+      const detail = details?.[locale];
+      if (!detail?.overview.trim() || detail.capabilities.length !== 3 ||
+        detail.capabilities.some(item => !item.trim()) || new Set(detail.capabilities).size !== 3) {
+        errors.push(`Detalhamento incompleto em ${locale}: ${project.slug}`);
+      }
+    }
     if (!project.participacao?.trim() || !project.pipeline?.length || project.pipeline.some(step => !step.label.trim())) {
       errors.push(`Participação ou fluxo ausente: ${project.slug}`);
     }
