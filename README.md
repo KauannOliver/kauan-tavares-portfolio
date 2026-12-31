@@ -2,7 +2,7 @@
 
 A content-driven portfolio for automation, software development and data projects.
 
-**Next.js, React, TypeScript e Three.js**
+**Next.js, React, TypeScript, and Three.js**
 
 ## What it does
 
